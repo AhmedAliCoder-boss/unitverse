@@ -36,6 +36,7 @@ function MarginCalculator() {
               type="number"
               value={cost}
               onChange={(e) => setCost(e.target.value)}
+              placeholder="Enter cost (e.g., 100)"
               className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
             />
           </div>
@@ -48,6 +49,7 @@ function MarginCalculator() {
               type="number"
               value={revenue}
               onChange={(e) => setRevenue(e.target.value)}
+              placeholder="Enter revenue (e.g., 150)"
               className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
             />
           </div>
