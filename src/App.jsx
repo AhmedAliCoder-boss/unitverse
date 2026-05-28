@@ -43,6 +43,12 @@ import TemperatureConverter from './components/TemperatureConverter';
 import PasswordGenerator from './components/PasswordGenerator';
 import QRCodeGenerator from './components/QRCodeGenerator';
 import ColorPicker from './components/ColorPicker';
+import PrivacyPolicy from './components/PrivacyPolicy';
+import TermsOfServices from './components/TermsOfServices';
+import Contact from './components/Contact';
+import Dev from './components/Dev';
+import NotFound from './components/NotFound';
+import ErrorBoundary from './components/ErrorBoundary';
 import { useSelector } from 'react-redux';
 import { useEffect } from 'react';
 import { ToastContainer } from 'react-toastify';
@@ -50,12 +56,11 @@ import 'react-toastify/dist/ReactToastify.css';
 
 function AppContent() {
   const { currentView } = useSelector((state) => state.ui);
-  const { theme } = useSelector((state) => state.theme);
 
-  // Apply theme on initial load and when theme changes
+  // Always apply dark theme
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
-  }, [theme]);
+    document.documentElement.classList.add('dark');
+  }, []);
 
   const renderView = () => {
     switch (currentView) {
@@ -141,13 +146,21 @@ function AppContent() {
         return <QRCodeGenerator />;
       case 'colorpicker':
         return <ColorPicker />;
+      case 'privacy':
+        return <PrivacyPolicy />;
+      case 'terms':
+        return <TermsOfServices />;
+      case 'contact':
+        return <Contact />;
+      case 'dev':
+        return <Dev />;
       default:
-        return <Home />;
+        return <NotFound />;
     }
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+    <div className="flex flex-col min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
       <Header />
       <main className="flex-1 px-4 sm:px-6">
         {renderView()}
@@ -160,9 +173,11 @@ function AppContent() {
 
 function App() {
   return (
-    <Provider store={store}>
-      <AppContent />
-    </Provider>
+    <ErrorBoundary>
+      <Provider store={store}>
+        <AppContent />
+      </Provider>
+    </ErrorBoundary>
   );
 }
 

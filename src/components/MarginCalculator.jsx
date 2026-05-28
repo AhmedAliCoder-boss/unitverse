@@ -23,13 +23,13 @@ function MarginCalculator() {
   return (
     <div className="mt-8 sm:mt-12 md:mt-16 py-8 sm:py-12 px-4">
       <div className="max-w-md mx-auto">
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
-          <h1 className="text-2xl font-bold text-gray-800 dark:text-white mb-6">
+        <div className="bg-gray-800 rounded-lg shadow p-6">
+          <h1 className="text-2xl font-bold text-white mb-6">
             Margin Calculator
           </h1>
           
           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-gray-300 mb-2">
               Cost
             </label>
             <input
@@ -37,12 +37,12 @@ function MarginCalculator() {
               value={cost}
               onChange={(e) => setCost(e.target.value)}
               placeholder="Enter cost (e.g., 100)"
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+              className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white"
             />
           </div>
           
           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-gray-300 mb-2">
               Revenue
             </label>
             <input
@@ -50,7 +50,7 @@ function MarginCalculator() {
               value={revenue}
               onChange={(e) => setRevenue(e.target.value)}
               placeholder="Enter revenue (e.g., 150)"
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+              className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white"
             />
           </div>
           
@@ -62,11 +62,11 @@ function MarginCalculator() {
           </button>
           
           {result && (
-            <div className="mt-6 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
-              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-3">
+            <div className="mt-6 p-4 bg-gray-700 rounded-lg">
+              <h3 className="text-lg font-semibold text-white mb-3">
                 Results
               </h3>
-              <div className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
+              <div className="space-y-2 text-sm text-gray-300">
                 <p>Profit: <strong>${result.profit}</strong></p>
                 <p>Margin: <strong>{result.margin}%</strong></p>
               </div>

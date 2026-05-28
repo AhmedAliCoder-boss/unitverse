@@ -137,26 +137,26 @@ function GPACalculator() {
   return (
     <div className="mt-8 sm:mt-12 md:mt-16 py-8 sm:py-12 px-4">
       <div className="max-w-4xl mx-auto">
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-6">
+        <div className="bg-gray-800 rounded-2xl shadow-xl p-6">
           <h1 className="text-3xl font-bold text-center mb-2 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
             Advanced GPA Calculator
           </h1>
-          <p className="text-center text-gray-600 dark:text-gray-400 mb-6">
+          <p className="text-center text-gray-400 mb-6">
             Calculate your GPA with semester tracking, course weights, and multiple grading scales
           </p>
 
           {/* Settings Section */}
-          <div className="mb-6 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
-            <h3 className="font-semibold text-gray-700 dark:text-gray-300 mb-3">⚙️ Settings</h3>
+          <div className="mb-6 p-4 bg-gray-700 rounded-lg">
+            <h3 className="font-semibold text-gray-300 mb-3">⚙️ Settings</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                <label className="block text-sm font-medium text-gray-300 mb-1">
                   Grade Scale
                 </label>
                 <select
                   value={gradeScale}
                   onChange={(e) => setGradeScale(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-600 text-gray-900 dark:text-white"
+                  className="w-full px-3 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 bg-gray-600 text-white"
                 >
                   <option value="4.0">4.0 Scale (Standard)</option>
                   <option value="5.0">5.0 Scale (Weighted)</option>
@@ -171,7 +171,7 @@ function GPACalculator() {
                     onChange={(e) => setShowTarget(e.target.checked)}
                     className="w-4 h-4 text-blue-600 rounded"
                   />
-                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <span className="text-sm font-medium text-gray-300">
                     Show Target GPA Calculator
                   </span>
                 </label>
@@ -179,7 +179,7 @@ function GPACalculator() {
             </div>
             {showTarget && (
               <div className="mt-3">
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                <label className="block text-sm font-medium text-gray-300 mb-1">
                   Target GPA
                 </label>
                 <input
@@ -190,7 +190,7 @@ function GPACalculator() {
                   step="0.01"
                   min="0"
                   max={gradeScale === '100' ? 100 : (gradeScale === '5.0' ? 5.0 : 4.0)}
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-600 text-gray-900 dark:text-white"
+                  className="w-full px-3 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 bg-gray-600 text-white"
                 />
               </div>
             )}
@@ -199,14 +199,14 @@ function GPACalculator() {
           {/* Courses Section */}
           <div className="space-y-4 mb-6">
             {courses.map((course) => (
-              <div key={course.id} className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+              <div key={course.id} className="p-4 bg-gray-700 rounded-lg">
                 <div className="grid grid-cols-1 md:grid-cols-6 gap-3">
                   <input
                     type="text"
                     value={course.name}
                     onChange={(e) => updateCourse(course.id, 'name', e.target.value)}
                     placeholder="Course name"
-                    className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-white dark:bg-gray-600 text-gray-900 dark:text-white"
+                    className="px-3 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-gray-600 text-white"
                   />
                   <input
                     type="number"
@@ -215,12 +215,12 @@ function GPACalculator() {
                     placeholder="Credits"
                     min="0"
                     step="0.5"
-                    className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-white dark:bg-gray-600 text-gray-900 dark:text-white"
+                    className="px-3 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-gray-600 text-white"
                   />
                   <select
                     value={course.grade}
                     onChange={(e) => updateCourse(course.id, 'grade', e.target.value)}
-                    className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-white dark:bg-gray-600 text-gray-900 dark:text-white"
+                    className="px-3 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-gray-600 text-white"
                   >
                     <option value="">Grade</option>
                     {Object.keys(gradeScales[gradeScale]).map(grade => (
@@ -230,7 +230,7 @@ function GPACalculator() {
                   <select
                     value={course.semester}
                     onChange={(e) => updateCourse(course.id, 'semester', e.target.value)}
-                    className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-white dark:bg-gray-600 text-gray-900 dark:text-white"
+                    className="px-3 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-gray-600 text-white"
                   >
                     <option value="Semester 1">Semester 1</option>
                     <option value="Semester 2">Semester 2</option>
@@ -244,7 +244,7 @@ function GPACalculator() {
                   <select
                     value={course.type}
                     onChange={(e) => updateCourse(course.id, 'type', e.target.value)}
-                    className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-white dark:bg-gray-600 text-gray-900 dark:text-white"
+                    className="px-3 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-gray-600 text-white"
                   >
                     <option value="Regular">Regular</option>
                     <option value="Honors">Honors (+5%)</option>
@@ -287,9 +287,9 @@ function GPACalculator() {
           {result && (
             <div className="space-y-4">
               {/* Main GPA Result */}
-              <div className="p-6 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/30 dark:to-purple-900/30 rounded-xl border-2 border-blue-200 dark:border-blue-800">
+              <div className="p-6 bg-gradient-to-r from-blue-900/30 to-purple-900/30 rounded-xl border-2 border-blue-800">
                 <div className="text-center">
-                  <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-semibold text-gray-300 mb-2">
                     Your Cumulative GPA
                   </label>
                   <div className="text-5xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-2">
@@ -298,7 +298,7 @@ function GPACalculator() {
                   <div className={`text-lg font-semibold ${result.classification.color} mb-2`}>
                     {result.classification.label}
                   </div>
-                  <div className="text-gray-600 dark:text-gray-400">
+                  <div className="text-gray-400">
                     {result.totalCourses} courses • {result.totalCredits} credits
                   </div>
                 </div>
@@ -306,12 +306,12 @@ function GPACalculator() {
 
               {/* Semester Breakdown */}
               {Object.keys(result.semesterGPAs).length > 1 && (
-                <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                  <h3 className="font-semibold text-gray-700 dark:text-gray-300 mb-3">📊 Semester Breakdown</h3>
+                <div className="p-4 bg-gray-700 rounded-lg">
+                  <h3 className="font-semibold text-gray-300 mb-3">📊 Semester Breakdown</h3>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                     {Object.entries(result.semesterGPAs).map(([sem, gpa]) => (
-                      <div key={sem} className="text-center p-3 bg-white dark:bg-gray-600 rounded-lg">
-                        <div className="text-sm text-gray-600 dark:text-gray-400">{sem}</div>
+                      <div key={sem} className="text-center p-3 bg-gray-600 rounded-lg">
+                        <div className="text-sm text-gray-400">{sem}</div>
                         <div className="text-2xl font-bold text-blue-600">{gpa}</div>
                       </div>
                     ))}
@@ -321,11 +321,11 @@ function GPACalculator() {
 
               {/* Target GPA Info */}
               {result.targetInfo && (
-                <div className={`p-4 rounded-lg border-2 ${result.targetInfo.achievable ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800' : 'bg-yellow-50 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-800'}`}>
-                  <h3 className="font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                <div className={`p-4 rounded-lg border-2 ${result.targetInfo.achievable ? 'bg-green-900/20 border-green-800' : 'bg-yellow-900/20 border-yellow-800'}`}>
+                  <h3 className="font-semibold text-gray-300 mb-2">
                     🎯 Target GPA: {result.targetInfo.target}
                   </h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                  <p className="text-sm text-gray-400">
                     {result.targetInfo.achievable 
                       ? `✅ Your target is achievable! You're on track.`
                       : `⚠️ You need ${result.targetInfo.neededPoints} more points to reach your target. Consider improving your grades in upcoming courses.`

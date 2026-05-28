@@ -228,13 +228,13 @@ function TimeCalculator() {
   return (
     <div className="mt-8 sm:mt-12 md:mt-16 py-8 sm:py-12 px-4">
       <div className="max-w-3xl mx-auto">
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
-          <h1 className="text-2xl font-bold text-gray-800 dark:text-white mb-6">
+        <div className="bg-gray-800 rounded-lg shadow p-6">
+          <h1 className="text-2xl font-bold text-white mb-6">
             Advanced Time Calculator
           </h1>
           
           {/* Tab Navigation */}
-          <div className="flex flex-wrap gap-2 mb-6 border-b border-gray-200 dark:border-gray-700 pb-4">
+          <div className="flex flex-wrap gap-2 mb-6 border-b border-gray-700 pb-4">
             {['basic', 'sum', 'difference', 'converter', 'timezone', 'work'].map((tab) => (
               <button
                 key={tab}
@@ -242,7 +242,7 @@ function TimeCalculator() {
                 className={`px-4 py-2 rounded-lg font-medium transition-colors ${
                   activeTab === tab
                     ? 'bg-blue-500 text-white'
-                    : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                    : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
                 }`}
               >
                 {tab.charAt(0).toUpperCase() + tab.slice(1)}
@@ -253,9 +253,9 @@ function TimeCalculator() {
           {/* Basic Time Calculator */}
           {activeTab === 'basic' && (
             <div>
-              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">Basic Time Calculator</h3>
+              <h3 className="text-lg font-semibold text-white mb-4">Basic Time Calculator</h3>
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-300 mb-2">
                   Time 1 (HH:MM:SS)
                 </label>
                 <div className="flex gap-2">
@@ -264,33 +264,33 @@ function TimeCalculator() {
                     placeholder="HH"
                     value={hours1}
                     onChange={(e) => setHours1(e.target.value)}
-                    className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="flex-1 px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white"
                   />
                   <input
                     type="number"
                     placeholder="MM"
                     value={minutes1}
                     onChange={(e) => setMinutes1(e.target.value)}
-                    className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="flex-1 px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white"
                   />
                   <input
                     type="number"
                     placeholder="SS"
                     value={seconds1}
                     onChange={(e) => setSeconds1(e.target.value)}
-                    className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="flex-1 px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white"
                   />
                 </div>
               </div>
               
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-300 mb-2">
                   Operation
                 </label>
                 <select
                   value={operation}
                   onChange={(e) => setOperation(e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                  className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white"
                 >
                   <option value="add">Add (+)</option>
                   <option value="subtract">Subtract (-)</option>
@@ -298,7 +298,7 @@ function TimeCalculator() {
               </div>
               
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-300 mb-2">
                   Time 2 (HH:MM:SS)
                 </label>
                 <div className="flex gap-2">
@@ -307,21 +307,21 @@ function TimeCalculator() {
                     placeholder="HH"
                     value={hours2}
                     onChange={(e) => setHours2(e.target.value)}
-                    className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="flex-1 px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white"
                   />
                   <input
                     type="number"
                     placeholder="MM"
                     value={minutes2}
                     onChange={(e) => setMinutes2(e.target.value)}
-                    className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="flex-1 px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white"
                   />
                   <input
                     type="number"
                     placeholder="SS"
                     value={seconds2}
                     onChange={(e) => setSeconds2(e.target.value)}
-                    className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="flex-1 px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white"
                   />
                 </div>
               </div>
@@ -334,9 +334,9 @@ function TimeCalculator() {
               </button>
               
               {basicResult && (
-                <div className="mt-6 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                  <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-3">Result</h3>
-                  <div className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
+                <div className="mt-6 p-4 bg-gray-700 rounded-lg">
+                  <h3 className="text-lg font-semibold text-white mb-3">Result</h3>
+                  <div className="space-y-2 text-sm text-gray-300">
                     <p>{basicResult.isNegative && '-'}{String(basicResult.hours).padStart(2, '0')}:{String(basicResult.minutes).padStart(2, '0')}:{String(basicResult.seconds).padStart(2, '0')}</p>
                     <p>Total: <strong>{basicResult.totalSeconds.toLocaleString()}</strong> seconds</p>
                   </div>
@@ -348,7 +348,7 @@ function TimeCalculator() {
           {/* Time Sum Calculator */}
           {activeTab === 'sum' && (
             <div>
-              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">Time Sum Calculator</h3>
+              <h3 className="text-lg font-semibold text-white mb-4">Time Sum Calculator</h3>
               <div className="space-y-3 mb-4">
                 {timeEntries.map((entry, index) => (
                   <div key={index} className="flex gap-2 items-center">
@@ -358,7 +358,7 @@ function TimeCalculator() {
                         placeholder="HH"
                         value={entry.hours}
                         onChange={(e) => updateTimeEntry(index, 'hours', e.target.value)}
-                        className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white"
                       />
                     </div>
                     <div className="flex-1">
@@ -367,7 +367,7 @@ function TimeCalculator() {
                         placeholder="MM"
                         value={entry.minutes}
                         onChange={(e) => updateTimeEntry(index, 'minutes', e.target.value)}
-                        className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white"
                       />
                     </div>
                     <div className="flex-1">
@@ -376,7 +376,7 @@ function TimeCalculator() {
                         placeholder="SS"
                         value={entry.seconds}
                         onChange={(e) => updateTimeEntry(index, 'seconds', e.target.value)}
-                        className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white"
                       />
                     </div>
                     {timeEntries.length > 1 && (
@@ -406,9 +406,9 @@ function TimeCalculator() {
               </button>
               
               {sumResult && (
-                <div className="mt-6 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                  <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-3">Total Sum</h3>
-                  <div className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
+                <div className="mt-6 p-4 bg-gray-700 rounded-lg">
+                  <h3 className="text-lg font-semibold text-white mb-3">Total Sum</h3>
+                  <div className="space-y-2 text-sm text-gray-300">
                     <p><strong>{String(sumResult.hours).padStart(2, '0')}:{String(sumResult.minutes).padStart(2, '0')}:{String(sumResult.seconds).padStart(2, '0')}</strong> (HH:MM:SS)</p>
                     <p>Total: <strong>{sumResult.totalHoursDecimal}</strong> hours</p>
                     <p>Or <strong>{sumResult.totalMinutes.toLocaleString()}</strong> minutes</p>
@@ -422,28 +422,28 @@ function TimeCalculator() {
           {/* Time Difference Calculator */}
           {activeTab === 'difference' && (
             <div>
-              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">Time Difference Calculator</h3>
+              <h3 className="text-lg font-semibold text-white mb-4">Time Difference Calculator</h3>
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-300 mb-2">
                   Date & Time 1
                 </label>
                 <input
                   type="datetime-local"
                   value={dateTime1}
                   onChange={(e) => setDateTime1(e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                  className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white"
                 />
               </div>
               
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-300 mb-2">
                   Date & Time 2
                 </label>
                 <input
                   type="datetime-local"
                   value={dateTime2}
                   onChange={(e) => setDateTime2(e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                  className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white"
                 />
               </div>
               
@@ -455,9 +455,9 @@ function TimeCalculator() {
               </button>
               
               {diffResult && (
-                <div className="mt-6 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                  <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-3">Time Difference</h3>
-                  <div className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
+                <div className="mt-6 p-4 bg-gray-700 rounded-lg">
+                  <h3 className="text-lg font-semibold text-white mb-3">Time Difference</h3>
+                  <div className="space-y-2 text-sm text-gray-300">
                     <p><strong>{diffResult.years}</strong> years, <strong>{diffResult.months}</strong> months, <strong>{diffResult.days}</strong> days</p>
                     <p>Or <strong>{diffResult.totalDays.toLocaleString()}</strong> days</p>
                     <p>Or <strong>{diffResult.totalWeeks.toLocaleString()}</strong> weeks</p>
@@ -474,9 +474,9 @@ function TimeCalculator() {
           {/* Time Unit Converter */}
           {activeTab === 'converter' && (
             <div>
-              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">Time Unit Converter</h3>
+              <h3 className="text-lg font-semibold text-white mb-4">Time Unit Converter</h3>
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-300 mb-2">
                   Value
                 </label>
                 <input
@@ -484,19 +484,19 @@ function TimeCalculator() {
                   value={unitValue}
                   onChange={(e) => setUnitValue(e.target.value)}
                   placeholder="Enter value"
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                  className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white"
                 />
               </div>
               
               <div className="grid grid-cols-2 gap-4 mb-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-gray-300 mb-2">
                     From
                   </label>
                   <select
                     value={unitFrom}
                     onChange={(e) => setUnitFrom(e.target.value)}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white"
                   >
                     <option value="milliseconds">Milliseconds</option>
                     <option value="seconds">Seconds</option>
@@ -507,13 +507,13 @@ function TimeCalculator() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-gray-300 mb-2">
                     To
                   </label>
                   <select
                     value={unitTo}
                     onChange={(e) => setUnitTo(e.target.value)}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white"
                   >
                     <option value="milliseconds">Milliseconds</option>
                     <option value="seconds">Seconds</option>
@@ -533,9 +533,9 @@ function TimeCalculator() {
               </button>
               
               {convertResult && (
-                <div className="mt-6 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                  <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-3">Conversion Result</h3>
-                  <div className="text-sm text-gray-700 dark:text-gray-300">
+                <div className="mt-6 p-4 bg-gray-700 rounded-lg">
+                  <h3 className="text-lg font-semibold text-white mb-3">Conversion Result</h3>
+                  <div className="text-sm text-gray-300">
                     <p><strong>{convertResult.from}</strong> {convertResult.fromUnit} = <strong>{convertResult.to.toLocaleString()}</strong> {convertResult.toUnit}</p>
                   </div>
                 </div>
@@ -546,28 +546,28 @@ function TimeCalculator() {
           {/* Time Zone Converter */}
           {activeTab === 'timezone' && (
             <div>
-              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">Time Zone Converter</h3>
+              <h3 className="text-lg font-semibold text-white mb-4">Time Zone Converter</h3>
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-300 mb-2">
                   Date & Time
                 </label>
                 <input
                   type="datetime-local"
                   value={baseDateTime}
                   onChange={(e) => setBaseDateTime(e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                  className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white"
                 />
               </div>
               
               <div className="grid grid-cols-2 gap-4 mb-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-gray-300 mb-2">
                     From Time Zone
                   </label>
                   <select
                     value={fromTimeZone}
                     onChange={(e) => setFromTimeZone(e.target.value)}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white"
                   >
                     {timeZones.map((tz) => (
                       <option key={tz} value={tz}>{tz}</option>
@@ -575,13 +575,13 @@ function TimeCalculator() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-gray-300 mb-2">
                     To Time Zone
                   </label>
                   <select
                     value={toTimeZone}
                     onChange={(e) => setToTimeZone(e.target.value)}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white"
                   >
                     {timeZones.map((tz) => (
                       <option key={tz} value={tz}>{tz}</option>
@@ -598,9 +598,9 @@ function TimeCalculator() {
               </button>
               
               {timezoneResult && (
-                <div className="mt-6 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                  <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-3">Time Zone Conversion</h3>
-                  <div className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
+                <div className="mt-6 p-4 bg-gray-700 rounded-lg">
+                  <h3 className="text-lg font-semibold text-white mb-3">Time Zone Conversion</h3>
+                  <div className="space-y-2 text-sm text-gray-300">
                     <p>Original ({timezoneResult.fromZone}): <strong>{timezoneResult.original}</strong></p>
                     <p>Converted ({timezoneResult.toZone}): <strong>{timezoneResult.converted}</strong></p>
                   </div>
@@ -612,33 +612,33 @@ function TimeCalculator() {
           {/* Work Hours Calculator */}
           {activeTab === 'work' && (
             <div>
-              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">Work Hours Calculator</h3>
+              <h3 className="text-lg font-semibold text-white mb-4">Work Hours Calculator</h3>
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-300 mb-2">
                   Start Time
                 </label>
                 <input
                   type="time"
                   value={workStartTime}
                   onChange={(e) => setWorkStartTime(e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                  className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white"
                 />
               </div>
               
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-300 mb-2">
                   End Time
                 </label>
                 <input
                   type="time"
                   value={workEndTime}
                   onChange={(e) => setWorkEndTime(e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                  className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white"
                 />
               </div>
               
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-300 mb-2">
                   Break Time (minutes)
                 </label>
                 <input
@@ -646,7 +646,7 @@ function TimeCalculator() {
                   value={breakMinutes}
                   onChange={(e) => setBreakMinutes(e.target.value)}
                   placeholder="0"
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                  className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white"
                 />
               </div>
               
@@ -658,9 +658,9 @@ function TimeCalculator() {
               </button>
               
               {workResult && (
-                <div className="mt-6 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                  <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-3">Work Hours</h3>
-                  <div className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
+                <div className="mt-6 p-4 bg-gray-700 rounded-lg">
+                  <h3 className="text-lg font-semibold text-white mb-3">Work Hours</h3>
+                  <div className="space-y-2 text-sm text-gray-300">
                     <p>Total: <strong>{workResult.totalHours}</strong> hours</p>
                     <p><strong>{workResult.hours}</strong> hours, <strong>{workResult.minutes}</strong> minutes</p>
                     <p>Break time: <strong>{workResult.breakTime}</strong> minutes</p>

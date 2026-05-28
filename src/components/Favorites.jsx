@@ -27,7 +27,7 @@ function Favorites() {
   return (
     <div className="mt-8 sm:mt-12 md:mt-16 py-8 sm:py-12 px-4">
       <div className="max-w-4xl mx-auto">
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-6 sm:p-8">
+        <div className="bg-gray-800 rounded-2xl shadow-xl p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 sm:mb-8 gap-3">
             <h1 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
               Favorite Conversions
@@ -58,8 +58,8 @@ function Favorites() {
                   d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"
                 />
               </svg>
-              <p className="text-gray-500 dark:text-gray-400 text-lg">No favorite conversions yet</p>
-              <p className="text-gray-400 dark:text-gray-500 text-sm mt-2">
+              <p className="text-gray-400 text-lg">No favorite conversions yet</p>
+              <p className="text-gray-400 text-sm mt-2">
                 Save your frequently used conversions here
               </p>
             </div>
@@ -73,26 +73,26 @@ function Favorites() {
                 return (
                   <div
                     key={item.id}
-                    className="p-4 bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/30 dark:to-pink-900/30 rounded-xl border border-purple-200 dark:border-purple-800 hover:shadow-md transition-all"
+                    className="p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl border border-purple-200 hover:shadow-md transition-all"
                   >
                     <div className="flex flex-col sm:flex-row justify-between items-start gap-3">
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-2 flex-wrap">
-                          <span className="px-2 py-1 bg-purple-500 text-white text-xs rounded-full font-medium whitespace-nowrap">
+                          <span className="px-2 py-1 bg-purple-900/30 text-gray-300 text-xs rounded-full font-medium whitespace-nowrap">
                             {categoryData.name}
                           </span>
-                          <span className="text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap">
+                          <span className="text-xs text-gray-400 whitespace-nowrap">
                             Saved {formatDate(item.timestamp)}
                           </span>
                         </div>
-                        <div className="text-base sm:text-lg font-semibold text-gray-800 dark:text-gray-200 truncate">
+                        <div className="text-base sm:text-lg font-semibold text-black truncate">
                           {item.value} {fromUnitName} = {item.result} {toUnitName}
                         </div>
                       </div>
                       <div className="flex gap-2 flex-shrink-0 sm:ml-4 w-full sm:w-auto justify-end">
                         <button
                           onClick={() => handleLoadConversion(item)}
-                          className="p-2 bg-purple-500 text-white rounded-lg hover:bg-purple-600 transition-all"
+                          className="p-2 bg-purple-900/60 text-white rounded-lg hover:bg-purple-600 transition-all"
                           title="Load this conversion"
                         >
                           <svg

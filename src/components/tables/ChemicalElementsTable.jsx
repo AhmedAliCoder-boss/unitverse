@@ -47,44 +47,44 @@ const ChemicalElementsTable = ({ sortConfig, onSort, searchQuery }) => {
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
         <thead>
-          <tr className="bg-gray-100 dark:bg-gray-700">
+          <tr className="bg-gray-700">
             <th 
-              className="px-4 py-3 text-left text-gray-700 dark:text-gray-300 cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600"
+              className="px-4 py-3 text-left text-gray-300 cursor-pointer hover:bg-gray-600"
               onClick={() => onSort('symbol')}
             >
               Symbol {sortConfig.key === 'symbol' && (sortConfig.direction === 'asc' ? '↑' : '↓')}
             </th>
             <th 
-              className="px-4 py-3 text-left text-gray-700 dark:text-gray-300 cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600"
+              className="px-4 py-3 text-left text-gray-300 cursor-pointer hover:bg-gray-600"
               onClick={() => onSort('name')}
             >
               Name {sortConfig.key === 'name' && (sortConfig.direction === 'asc' ? '↑' : '↓')}
             </th>
             <th 
-              className="px-4 py-3 text-left text-gray-700 dark:text-gray-300 cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600"
+              className="px-4 py-3 text-left text-gray-300 cursor-pointer hover:bg-gray-600"
               onClick={() => onSort('number')}
             >
               Atomic Number {sortConfig.key === 'number' && (sortConfig.direction === 'asc' ? '↑' : '↓')}
             </th>
             <th 
-              className="px-4 py-3 text-left text-gray-700 dark:text-gray-300 cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600"
+              className="px-4 py-3 text-left text-gray-300 cursor-pointer hover:bg-gray-600"
               onClick={() => onSort('mass')}
             >
               Atomic Mass {sortConfig.key === 'mass' && (sortConfig.direction === 'asc' ? '↑' : '↓')}
             </th>
-            <th className="px-4 py-3 text-left text-gray-700 dark:text-gray-300">Group</th>
-            <th className="px-4 py-3 text-left text-gray-700 dark:text-gray-300">Period</th>
+            <th className="px-4 py-3 text-left text-gray-300">Group</th>
+            <th className="px-4 py-3 text-left text-gray-300">Period</th>
           </tr>
         </thead>
         <tbody>
           {sortedData.map((element, index) => (
-            <tr key={index} className={index % 2 === 0 ? 'bg-white dark:bg-gray-800' : 'bg-gray-50 dark:bg-gray-700'}>
-              <td className="px-4 py-2 text-gray-800 dark:text-white font-mono font-bold">{element.symbol}</td>
-              <td className="px-4 py-2 text-gray-800 dark:text-white">{element.name}</td>
-              <td className="px-4 py-2 text-gray-800 dark:text-white">{element.number}</td>
-              <td className="px-4 py-2 text-gray-800 dark:text-white">{element.mass}</td>
-              <td className="px-4 py-2 text-gray-800 dark:text-white">{element.group}</td>
-              <td className="px-4 py-2 text-gray-800 dark:text-white">{element.period}</td>
+            <tr key={index} className={index % 2 === 0 ? 'bg-gray-800' : 'bg-gray-700'}>
+              <td className="px-4 py-2 text-white font-mono font-bold">{element.symbol}</td>
+              <td className="px-4 py-2 text-white">{element.name}</td>
+              <td className="px-4 py-2 text-white">{element.number}</td>
+              <td className="px-4 py-2 text-white">{element.mass}</td>
+              <td className="px-4 py-2 text-white">{element.group}</td>
+              <td className="px-4 py-2 text-white">{element.period}</td>
             </tr>
           ))}
         </tbody>

@@ -41,12 +41,12 @@ function Stopwatch() {
   return (
     <div className="mt-8 sm:mt-12 md:mt-16 py-8 sm:py-12 px-4">
       <div className="max-w-md mx-auto">
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
-          <h1 className="text-2xl font-bold text-gray-800 dark:text-white mb-6">
+        <div className="bg-gray-800 rounded-lg shadow p-6">
+          <h1 className="text-2xl font-bold text-white mb-6">
             Stopwatch
           </h1>
           
-          <div className="text-6xl font-mono text-center mb-8 text-gray-800 dark:text-white">
+          <div className="text-6xl font-mono text-center mb-8 text-white">
             {formatTime(time)}
           </div>
           
@@ -74,12 +74,12 @@ function Stopwatch() {
           
           {laps.length > 0 && (
             <div className="mt-4">
-              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-3">
+              <h3 className="text-lg font-semibold text-white mb-3">
                 Laps
               </h3>
               <div className="space-y-2 max-h-48 overflow-y-auto">
                 {laps.map((lap, index) => (
-                  <div key={index} className="flex justify-between text-sm text-gray-700 dark:text-gray-300 p-2 bg-gray-50 dark:bg-gray-700 rounded">
+                  <div key={index} className="flex justify-between text-sm text-gray-300 p-2 bg-gray-700 rounded">
                     <span>Lap {index + 1}</span>
                     <span>{formatTime(lap)}</span>
                   </div>

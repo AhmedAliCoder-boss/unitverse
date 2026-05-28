@@ -52,15 +52,15 @@ function Timer() {
   return (
     <div className="mt-8 sm:mt-12 md:mt-16 py-8 sm:py-12 px-4">
       <div className="max-w-md mx-auto">
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
-          <h1 className="text-2xl font-bold text-gray-800 dark:text-white mb-6">
+        <div className="bg-gray-800 rounded-lg shadow p-6">
+          <h1 className="text-2xl font-bold text-white mb-6">
             Timer
           </h1>
           
           {!timeLeft ? (
             <div className="space-y-4 mb-6">
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-300 mb-2">
                   Minutes
                 </label>
                 <input
@@ -68,11 +68,11 @@ function Timer() {
                   value={minutes}
                   onChange={(e) => setMinutes(e.target.value)}
                   placeholder="Enter minutes (e.g., 5)"
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                  className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-800 text-white"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-300 mb-2">
                   Seconds
                 </label>
                 <input
@@ -80,12 +80,12 @@ function Timer() {
                   value={seconds}
                   onChange={(e) => setSeconds(e.target.value)}
                   placeholder="Enter seconds (e.g., 30)"
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                  className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-800 text-white"
                 />
               </div>
             </div>
           ) : (
-            <div className="text-6xl font-mono text-center mb-8 text-gray-800 dark:text-white">
+            <div className="text-6xl font-mono text-center mb-8 text-white">
               {formatTime(timeLeft)}
             </div>
           )}
@@ -94,7 +94,7 @@ function Timer() {
             {!timeLeft ? (
               <button
                 onClick={handleStart}
-                className="flex-1 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 font-medium"
+                className="flex-1 px-4 py-2 bg-blue-900/30 text-white rounded-lg hover:bg-blue-600 font-medium"
               >
                 Start
               </button>
@@ -102,7 +102,7 @@ function Timer() {
               <>
                 <button
                   onClick={isRunning ? handlePause : handleStart}
-                  className="flex-1 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 font-medium"
+                  className="flex-1 px-4 py-2 bg-blue-900/30 text-white rounded-lg hover:bg-blue-600 font-medium"
                 >
                   {isRunning ? 'Pause' : 'Resume'}
                 </button>
@@ -117,8 +117,8 @@ function Timer() {
           </div>
           
           {timeLeft === 0 && (
-            <div className="mt-4 p-4 bg-green-100 dark:bg-green-900 rounded-lg text-center">
-              <p className="text-green-800 dark:text-green-200 font-semibold">Time's up!</p>
+            <div className="mt-4 p-4 bg-green-100 rounded-lg text-center">
+              <p className="text-green-800 font-semibold">Time's up!</p>
             </div>
           )}
         </div>

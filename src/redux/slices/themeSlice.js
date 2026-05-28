@@ -5,7 +5,7 @@ const loadTheme = () => {
   try {
     const savedTheme = localStorage.getItem('theme');
     return savedTheme || 'light';
-  } catch (err) {
+  } catch {
     return 'light';
   }
 };

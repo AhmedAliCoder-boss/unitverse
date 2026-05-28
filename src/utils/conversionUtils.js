@@ -103,23 +103,18 @@ export const unitCategories = {
       cuadra: { name: 'Cuadra', factor: 84 },
       cuadra_argentina: { name: 'Cuadra (Argentina)', factor: 130 },
       cubit_egypt: { name: 'Cubit (Egypt)', factor: 0.45 },
-      decimeter: { name: 'Decimeter', factor: 0.1 },
       didot_point: { name: 'Didot Point', factor: 0.000376065 },
-      digit: { name: 'Digit', factor: 0.01905 },
       diraa: { name: 'Diraa', factor: 0.58 },
       dong: { name: 'Dong', factor: 0.0381 },
       douzieme: { name: 'Douzième', factor: 0.000188 },
       dra_russia: { name: 'Dra (Russia)', factor: 1.778 },
       dra_iraq: { name: 'Dra (Iraq)', factor: 1.778 },
-      ell: { name: 'Ell', factor: 1.143 },
       em: { name: 'Em', factor: 0.0042333 },
       exameter: { name: 'Exameter', factor: 1e18 },
       faden: { name: 'Faden', factor: 1.8288 },
       fall: { name: 'Fall', factor: 6.096 },
       fall_scottish: { name: 'Fall (Scottish)', factor: 5.67 },
-      fathom: { name: 'Fathom', factor: 1.8288 },
       fermi: { name: 'Fermi', factor: 1e-15 },
-      finger: { name: 'Finger', factor: 0.1143 },
       fingerbreadth: { name: 'Fingerbreadth', factor: 0.01905 },
       fist: { name: 'Fist', factor: 0.1 },
       fleuve: { name: 'Fleuve', factor: 6 },
@@ -130,15 +125,11 @@ export const unitCategories = {
       foot_italian: { name: 'Foot (Italian)', factor: 0.296 },
       foot_survey: { name: 'Foot (Survey)', factor: 0.3048006096 },
       foot_nautical: { name: 'Foot (Nautical)', factor: 0.1852 },
-      furlong: { name: 'Furlong', factor: 201.168 },
-      gigameter: { name: 'Gigameter', factor: 1000000000 },
       gigaparsec: { name: 'Gigaparsec', factor: 3.086e25 },
       goad: { name: 'Goad', factor: 1.3716 },
       gry: { name: 'Gry', factor: 0.000211667 },
-      hand: { name: 'Hand', factor: 0.1016 },
       handbreadth: { name: 'Handbreadth', factor: 0.0762 },
       hat: { name: 'Hat', factor: 0.5 },
-      hectometer: { name: 'Hectometer', factor: 100 },
       heer: { name: 'Heer', factor: 731.52 },
       hubble: { name: 'Hubble', factor: 9.461e25 },
       hvat: { name: 'Hvat', factor: 1.8965 },
@@ -153,7 +144,6 @@ export const unitCategories = {
       klick: { name: 'Klick', factor: 1000 },
       lap: { name: 'Lap', factor: 400 },
       lap_pool: { name: 'Lap (Pool)', factor: 50 },
-      league: { name: 'League', factor: 4828.032 },
       league_nautical: { name: 'League (Nautical)', factor: 5556 },
       light_second: { name: 'Light Second', factor: 299792458 },
       light_minute: { name: 'Light Minute', factor: 17987547480 },
@@ -166,22 +156,18 @@ export const unitCategories = {
       lieue_nautical: { name: 'Lieue (Nautical)', factor: 5556 },
       ligne: { name: 'Ligne', factor: 0.0021167 },
       ligne_swiss: { name: 'Ligne (Swiss)', factor: 0.002256 },
-      link: { name: 'Link', factor: 0.201168 },
       lug: { name: 'Lug', factor: 5.0292 },
       marathon: { name: 'Marathon', factor: 42194.988 },
       mark_twain: { name: 'Mark Twain', factor: 3.6576 },
-      megameter: { name: 'Megameter', factor: 1000000 },
       megaparsec: { name: 'Megaparsec', factor: 3.086e22 },
       meile_austrian: { name: 'Meile (Austrian)', factor: 7586 },
       meile_geographisch: { name: 'Meile (Geographisch)', factor: 7420.42 },
       meile: { name: 'Meile', factor: 7532.5 },
-      meter: { name: 'Meter', factor: 1 },
       metric_mile: { name: 'Metric Mile', factor: 1500 },
       metro: { name: 'Metro', factor: 1 },
       microinch: { name: 'Microinch', factor: 2.54e-8 },
       micron: { name: 'Micron', factor: 1e-6 },
       miglio: { name: 'Miglio', factor: 1628 },
-      mil: { name: 'Mil', factor: 0.0000254 },
       mile_irish: { name: 'Mile (Irish)', factor: 2048 },
       mile_scottish: { name: 'Mile (Scottish)', factor: 1814.2 },
       mile_survey: { name: 'Mile (Survey)', factor: 1609.3472 },
@@ -190,27 +176,20 @@ export const unitCategories = {
       millionth_of_an_inch: { name: 'Millionth of an Inch', factor: 2.54e-8 },
       mina: { name: 'Mina', factor: 1.524 },
       myriameter: { name: 'Myriameter', factor: 10000 },
-      nail: { name: 'Nail', factor: 0.05715 },
       nanon: { name: 'Nanon', factor: 1e-9 },
-      nanometer: { name: 'Nanometer', factor: 1e-9 },
       nautical_league: { name: 'Nautical League', factor: 5556 },
       nautical_mile: { name: 'Nautical Mile', factor: 1852 },
       pace_roman: { name: 'Pace (Roman)', factor: 1.48 },
-      palm: { name: 'Palm', factor: 0.0762 },
       palm_dutch: { name: 'Palm (Dutch)', factor: 0.0762 },
       palm_tamil: { name: 'Palm (Tamil)', factor: 0.0762 },
       parasang: { name: 'Parasang', factor: 6000 },
       paris_foot: { name: 'Paris Foot', factor: 0.3248 },
-      parsec: { name: 'Parsec', factor: 3.086e16 },
       pe: { name: 'Pe', factor: 1.524 },
       pearl: { name: 'Pearl', factor: 0.00175 },
-      perch: { name: 'Perch', factor: 5.0292 },
       perch_ireland: { name: 'Perch (Ireland)', factor: 6.4008 },
       pertica: { name: 'Pertica', factor: 2.96 },
       pes: { name: 'Pes', factor: 0.296 },
       petameter: { name: 'Petameter', factor: 1e15 },
-      pica: { name: 'Pica', factor: 0.0042333333333333 },
-      picometer: { name: 'Picometer', factor: 1e-12 },
       pie_argentina: { name: 'Pie (Argentina)', factor: 0.2889 },
       pie_italian: { name: 'Pie (Italian)', factor: 0.298 },
       pie: { name: 'Pie', factor: 0.2786 },
@@ -218,8 +197,6 @@ export const unitCategories = {
       pik: { name: 'Pik', factor: 0.7112 },
       pipe: { name: 'Pipe', factor: 7.62 },
       planck_length: { name: 'Planck Length', factor: 1.616e-35 },
-      point: { name: 'Point', factor: 0.00035277777777778 },
-      pole: { name: 'Pole', factor: 5.0292 },
       pouce: { name: 'Pouce', factor: 0.02707 },
       pu: { name: 'Pu', factor: 1.778 },
       pygme: { name: 'Pygme', factor: 0.346 },
@@ -229,35 +206,26 @@ export const unitCategories = {
       quarter_print: { name: 'Quarter (Print)', factor: 0.000254 },
       range: { name: 'Range', factor: 4828.032 },
       reed: { name: 'Reed', factor: 2.7432 },
-      ri: { name: 'Ri', factor: 3927 },
       ridge: { name: 'Ridge', factor: 6.4008 },
       river: { name: 'River', factor: 4828.032 },
-      rod: { name: 'Rod', factor: 5.0292 },
       roede: { name: 'Roede', factor: 109.11 },
       rood: { name: 'Rood', factor: 3.778 },
-      rope: { name: 'Rope', factor: 6.096 },
       royal_foot: { name: 'Royal Foot', factor: 0.3248 },
       rute: { name: 'Rute', factor: 3.758 },
       sadzhen: { name: 'Sadzhen', factor: 2.1336 },
       Scandinavian_mile: { name: 'Scandinavian Mile', factor: 10000 },
       siriometer: { name: 'Siriometer', factor: 1.496e13 },
       smoot: { name: 'Smoot', factor: 1.702 },
-      span: { name: 'Span', factor: 0.2286 },
       spat: { name: 'Spat', factor: 1e12 },
       stadium: { name: 'Stadium', factor: 185 },
-      step: { name: 'Step', factor: 0.762 },
       stick: { name: 'Stick', factor: 3.048 },
       story: { name: 'Story', factor: 3.3 },
       stride: { name: 'Stride', factor: 1.524 },
       stride_roman: { name: 'Stride (Roman)', factor: 1.48 },
       terameter: { name: 'Terameter', factor: 1e12 },
       toise: { name: 'Toise', factor: 1.949 },
-      twip: { name: 'Twip', factor: 0.000017638888888889 },
       u: { name: 'U', factor: 0.00025 },
-      vara: { name: 'Vara', factor: 0.835 },
       vara_de_tarea: { name: 'Vara de Tarea', factor: 2.505 },
-      vara_portuguese: { name: 'Vara (Portuguese)', factor: 1.1 },
-      vara_mexican: { name: 'Vara (Mexican)', factor: 0.8467 },
       vergee: { name: 'Vergee', factor: 201.17 },
       verst: { name: 'Verst', factor: 1066.8 },
       wah: { name: 'Wah', factor: 2 },
@@ -328,7 +296,6 @@ export const unitCategories = {
       bale_us: { name: 'Bale (US)', factor: 217.724 },
       bale_uk: { name: 'Bale (UK)', factor: 181.4368 },
       cental: { name: 'Cental', factor: 45.359237 },
-      crith: { name: 'Crith', factor: 0.00008959 },
       denier: { name: 'Denier', factor: 0.00005 },
       dram: { name: 'Dram', factor: 0.0017718451953125 },
       dram_apothecary: { name: 'Dram (Apothecary)', factor: 0.0038879346 },
@@ -338,7 +305,6 @@ export const unitCategories = {
       femtogram: { name: 'Femtogram', factor: 1e-18 },
       gigagram: { name: 'Gigagram', factor: 1000000 },
       gigatonne: { name: 'Gigatonne', factor: 1000000000000 },
-      grain: { name: 'Grain', factor: 0.00006479891 },
       gram: { name: 'Gram', factor: 0.001 },
       hectogram: { name: 'Hectogram', factor: 0.1 },
       hundredweight_long: { name: 'Hundredweight (Long)', factor: 50.80234544 },
@@ -363,7 +329,6 @@ export const unitCategories = {
       milligram: { name: 'Milligram', factor: 0.000001 },
       milligram_force: { name: 'Milligram-force', factor: 0.00000980665 },
       millimass_unit: { name: 'Millimass Unit', factor: 1.653e-30 },
-      mite: { name: 'Mite', factor: 0.00000005 },
       mite_metric: { name: 'Mite (Metric)', factor: 0.00005 },
       nanogram: { name: 'Nanogram', factor: 1e-12 },
       obol: { name: 'Obol', factor: 0.00005 },
@@ -400,23 +365,18 @@ export const unitCategories = {
       scruple: { name: 'Scruple', factor: 0.0012959782 },
       shekel: { name: 'Shekel', factor: 0.01134 },
       short_ton: { name: 'Short Ton', factor: 907.18474 },
-      slug: { name: 'Slug', factor: 14.593903 },
       stone: { name: 'Stone', factor: 6.35029318 },
       stone_uk: { name: 'Stone (UK)', factor: 6.35029318 },
       teragram: { name: 'Teragram', factor: 1e9 },
       teratonne: { name: 'Teratonne', factor: 1e12 },
       tetradrachm: { name: 'Tetradrachm', factor: 0.014 },
-      ton: { name: 'Ton', factor: 1000 },
       ton_long: { name: 'Ton (Long)', factor: 1016.0469088 },
       ton_metric: { name: 'Ton (Metric)', factor: 1000 },
       ton_short: { name: 'Ton (Short)', factor: 907.18474 },
       ton_force: { name: 'Ton-force', factor: 8896.443230521 },
-      tonne: { name: 'Tonne', factor: 1000 },
       talent: { name: 'Talent', factor: 30 },
       tical: { name: 'Tical', factor: 0.0164 },
       tod: { name: 'Tod', factor: 12.70058636 },
-      tola: { name: 'Tola', factor: 0.0116638 },
-      tonne: { name: 'Tonne', factor: 1000 },
       truss: { name: 'Truss', factor: 25.40117272 },
       uncia: { name: 'Uncia', factor: 0.0273 },
       uns: { name: 'Uns', factor: 0.0273 },
@@ -514,10 +474,8 @@ export const unitCategories = {
       barrel_us: { name: 'Barrel (US)', factor: 119.240471196 },
       barrel_wine: { name: 'Barrel (Wine)', factor: 119.240471196 },
       beer_barrel: { name: 'Beer Barrel', factor: 117.347765 },
-      board_foot: { name: 'Board Foot', factor: 0.002359737216 },
       bucket: { name: 'Bucket', factor: 18.92705892 },
       bucket_uk: { name: 'Bucket (UK)', factor: 18.18436 },
-      bushel: { name: 'Bushel', factor: 35.23907016688 },
       bushel_dry: { name: 'Bushel (Dry)', factor: 35.23907016688 },
       bushel_us: { name: 'Bushel (US)', factor: 35.23907016688 },
       bushel_us_dry: { name: 'Bushel (US Dry)', factor: 35.23907016688 },
@@ -525,7 +483,6 @@ export const unitCategories = {
       centiliter: { name: 'Centiliter', factor: 0.01 },
       chaldron: { name: 'Chaldron', factor: 1268.527 },
       coomb: { name: 'Coomb', factor: 145.47488 },
-      cord: { name: 'Cord', factor: 3624.556363776 },
       cubic_centimeter: { name: 'Cubic Centimeter', factor: 0.001 },
       cubic_decimeter: { name: 'Cubic Decimeter', factor: 1 },
       cubic_dekameter: { name: 'Cubic Dekameter', factor: 1000000 },
@@ -538,7 +495,6 @@ export const unitCategories = {
       cubic_mile: { name: 'Cubic Mile', factor: 4168181825.4406 },
       cubic_millimeter: { name: 'Cubic Millimeter', factor: 1e-6 },
       cubic_yard: { name: 'Cubic Yard', factor: 764.554857984 },
-      cup: { name: 'Cup', factor: 0.2365882365 },
       cup_canadian: { name: 'Cup (Canadian)', factor: 0.2273045 },
       cup_metric: { name: 'Cup (Metric)', factor: 0.25 },
       cup_us: { name: 'Cup (US)', factor: 0.2365882365 },
@@ -549,9 +505,7 @@ export const unitCategories = {
       dessertspoon_metric: { name: 'Dessertspoon (Metric)', factor: 0.01 },
       dekaliter: { name: 'Dekaliter', factor: 10 },
       dram: { name: 'Dram', factor: 0.003696691 },
-      drop: { name: 'Drop', factor: 0.00005 },
       drop_medical: { name: 'Drop (Medical)', factor: 0.00008214869 },
-      drum: { name: 'Drum', factor: 208.197648 },
       drum_metric: { name: 'Drum (Metric)', factor: 200 },
       fifth: { name: 'Fifth', factor: 0.7570823568 },
       firkin: { name: 'Firkin', factor: 40.8233 },
@@ -570,7 +524,6 @@ export const unitCategories = {
       gill_imperial: { name: 'Gill (Imperial)', factor: 0.1420653125 },
       gill_us: { name: 'Gill (US)', factor: 0.11829411825 },
       hectoliter: { name: 'Hectoliter', factor: 100 },
-      hogshead: { name: 'Hogshead', factor: 238.4809424 },
       hogshead_us: { name: 'Hogshead (US)', factor: 238.4809424 },
       jigger: { name: 'Jigger', factor: 0.0443603 },
       kiloliter: { name: 'Kiloliter', factor: 1000 },
@@ -578,12 +531,9 @@ export const unitCategories = {
       load: { name: 'Load', factor: 1.4158423296 },
       microliter: { name: 'Microliter', factor: 0.000001 },
       milliliter: { name: 'Milliliter', factor: 0.001 },
-      minim: { name: 'Minim', factor: 0.00006161152 },
       minim_imperial: { name: 'Minim (Imperial)', factor: 0.00005919388020833 },
-      minim_us: { name: 'Minim (US)', factor: 0.00006161152 },
       nanoliter: { name: 'Nanoliter', factor: 1e-12 },
       ounce: { name: 'Ounce', factor: 0.0295735295625 },
-      peck: { name: 'Peck', factor: 8.80976754172 },
       peck_dry: { name: 'Peck (Dry)', factor: 8.80976754172 },
       peck_us: { name: 'Peck (US)', factor: 8.80976754172 },
       peck_us_dry: { name: 'Peck (US Dry)', factor: 8.80976754172 },
@@ -591,14 +541,11 @@ export const unitCategories = {
       petaliter: { name: 'Petaliter', factor: 1e15 },
       picoliter: { name: 'Picoliter', factor: 1e-15 },
       pint: { name: 'Pint', factor: 0.473176473 },
-      pint_dry: { name: 'Pint (Dry)', factor: 0.5506104713575 },
       pint_imperial: { name: 'Pint (Imperial)', factor: 0.56826125 },
       pint_liquid: { name: 'Pint (Liquid)', factor: 0.473176473 },
       pint_us: { name: 'Pint (US)', factor: 0.473176473 },
-      pint_us_dry: { name: 'Pint (US Dry)', factor: 0.5506104713575 },
       pony: { name: 'Pony', factor: 0.022180147 },
       quart: { name: 'Quart', factor: 0.946352946 },
-      quart_dry: { name: 'Quart (Dry)', factor: 1.101220942715 },
       quart_german: { name: 'Quart (German)', factor: 1.145 },
       quart_imperial: { name: 'Quart (Imperial)', factor: 1.1365225 },
       quart_liquid: { name: 'Quart (Liquid)', factor: 0.946352946 },
@@ -707,7 +654,6 @@ export const unitCategories = {
       square_mile: { name: 'Square Mile', factor: 2589988.110336 },
       // More area units
       arpent: { name: 'Arpent', factor: 3418.89 },
-      arpent_french: { name: 'Arpent (French)', factor: 3418.89 },
       caballeria: { name: 'Caballeria', factor: 400000 },
       caballeria_cuba: { name: 'Caballeria (Cuba)', factor: 134200 },
       caballeria_spain: { name: 'Caballeria (Spain)', factor: 400000 },
@@ -718,13 +664,11 @@ export const unitCategories = {
       dhur: { name: 'Dhur', factor: 16.929 },
       dhur_bihar: { name: 'Dhur (Bihar)', factor: 21.17 },
       dhur_tripura: { name: 'Dhur (Tripura)', factor: 3.777 },
-      dunam: { name: 'Dunam', factor: 1000 },
       fanega: { name: 'Fanega', factor: 6430 },
       farlong: { name: 'Farlong', factor: 20116.8 },
       feddan: { name: 'Feddan', factor: 4200.8 },
       gajam: { name: 'Gajam', factor: 0.83612736 },
       guntha: { name: 'Guntha', factor: 101.17141056 },
-      hectare: { name: 'Hectare', factor: 10000 },
       hide: { name: 'Hide', factor: 485622.4 },
       jerib: { name: 'Jerib', factor: 2000 },
       jo: { name: 'Jo', factor: 1.6549 },
@@ -741,23 +685,17 @@ export const unitCategories = {
       morgen_south_africa: { name: 'Morgen (South Africa)', factor: 8567 },
       ngarn: { name: 'Ngarn', factor: 400 },
       oxgang: { name: 'Oxgang', factor: 14206.4 },
-      perch: { name: 'Perch', factor: 25.29285264 },
       ping: { name: 'Ping', factor: 3.305785124 },
       plaza: { name: 'Plaza', factor: 6400 },
       pyong: { name: 'Pyong', factor: 3.305785124 },
       rai: { name: 'Rai', factor: 1600 },
-      rood: { name: 'Rood', factor: 1011.7141056 },
       satak: { name: 'Satak', factor: 40.468564224 },
-      section: { name: 'Section', factor: 2589988.110336 },
       shed: { name: 'Shed', factor: 1e-52 },
       sitio: { name: 'Sitio', factor: 18000000 },
-      square: { name: 'Square', factor: 9.290304 },
       square_arpent: { name: 'Square Arpent', factor: 3418.89 },
-      square_rod: { name: 'Square Rod', factor: 25.29285264 },
       square_rod_us: { name: 'Square Rod (US)', factor: 25.29285264 },
       stremma: { name: 'Stremma', factor: 1000 },
       tatami: { name: 'Tatami', factor: 1.6549 },
-      township: { name: 'Township', factor: 93239571.972 },
       tunnland: { name: 'Tunnland', factor: 4936.4 },
       vara_cubana: { name: 'Vara Cubana', factor: 0.717 },
       yardland: { name: 'Yardland', factor: 4856.224 },
@@ -785,7 +723,6 @@ export const unitCategories = {
       ns: { name: 'Nanosecond', factor: 1e-9 },
       ps: { name: 'Picosecond', factor: 1e-12 },
       fs: { name: 'Femtosecond', factor: 1e-15 },
-      fortnight: { name: 'Fortnight', factor: 1209600 },
       quarter: { name: 'Quarter', factor: 7776000 },
       shake: { name: 'Shake', factor: 1e-8 },
       year_leap: { name: 'Leap Year', factor: 31622400 },
@@ -1536,38 +1473,43 @@ const hsvToRgb = (h, s, v) => {
 const parseColorInput = (value, fromUnit) => {
   try {
     switch (fromUnit) {
-      case 'hex':
+      case 'hex': {
         const rgb = hexToRgb(value);
         if (rgb) return rgb;
         throw new Error('Invalid HEX format');
-      case 'rgb':
+      }
+      case 'rgb': {
         const rgbMatch = value.match(/rgb\((\d+),\s*(\d+),\s*(\d+)\)/i);
         if (rgbMatch) {
           return { r: parseInt(rgbMatch[1]), g: parseInt(rgbMatch[2]), b: parseInt(rgbMatch[3]) };
         }
         throw new Error('Invalid RGB format');
-      case 'hsl':
+      }
+      case 'hsl': {
         const hslMatch = value.match(/hsl\((\d+),\s*(\d+)%,\s*(\d+)%\)/i);
         if (hslMatch) {
           return hslToRgb(parseInt(hslMatch[1]), parseInt(hslMatch[2]), parseInt(hslMatch[3]));
         }
         throw new Error('Invalid HSL format');
-      case 'cmyk':
+      }
+      case 'cmyk': {
         const cmykMatch = value.match(/cmyk\((\d+)%,\s*(\d+)%,\s*(\d+)%,\s*(\d+)%\)/i);
         if (cmykMatch) {
           return cmykToRgb(parseInt(cmykMatch[1]), parseInt(cmykMatch[2]), parseInt(cmykMatch[3]), parseInt(cmykMatch[4]));
         }
         throw new Error('Invalid CMYK format');
-      case 'hsv':
+      }
+      case 'hsv': {
         const hsvMatch = value.match(/hsv\((\d+),\s*(\d+)%,\s*(\d+)%\)/i);
         if (hsvMatch) {
           return hsvToRgb(parseInt(hsvMatch[1]), parseInt(hsvMatch[2]), parseInt(hsvMatch[3]));
         }
         throw new Error('Invalid HSV format');
+      }
       default:
         throw new Error('Unknown color format');
     }
-  } catch (error) {
+  } catch {
     return null;
   }
 };
@@ -1578,15 +1520,18 @@ const formatColorOutput = (rgb, toUnit) => {
       return rgbToHex(rgb.r, rgb.g, rgb.b);
     case 'rgb':
       return `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
-    case 'hsl':
+    case 'hsl': {
       const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
       return `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`;
-    case 'cmyk':
+    }
+    case 'cmyk': {
       const cmyk = rgbToCmyk(rgb.r, rgb.g, rgb.b);
       return `cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
-    case 'hsv':
+    }
+    case 'hsv': {
       const hsv = rgbToHsv(rgb.r, rgb.g, rgb.b);
       return `hsv(${hsv.h}, ${hsv.s}%, ${hsv.v}%)`;
+    }
     default:
       return '';
   }
@@ -1617,8 +1562,6 @@ export const convertUnit = (value, fromUnit, toUnit, category) => {
   
   // Special handling for fuel consumption (inverse relationships)
   if (category === 'fuel_consumption') {
-    const categoryData = unitCategories[category];
-    
     // Convert to L/100km as base
     let baseValue;
     switch (fromUnit) {

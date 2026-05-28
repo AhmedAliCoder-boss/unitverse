@@ -87,13 +87,13 @@ function FractionCalculator() {
   return (
     <div className="mt-8 sm:mt-12 md:mt-16 py-8 sm:py-12 px-4">
       <div className="max-w-md mx-auto">
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-6">
+        <div className="bg-gray-800 rounded-2xl shadow-xl p-6">
           <h1 className="text-3xl font-bold text-center mb-6 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
             Fraction Calculator
           </h1>
 
           <div className="mb-6">
-            <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">
+            <label className="block text-sm font-semibold text-gray-300 mb-3">
               Operation
             </label>
             <div className="grid grid-cols-2 gap-2">
@@ -104,7 +104,7 @@ function FractionCalculator() {
                   className={`p-3 rounded-lg transition-all font-medium capitalize ${
                     operation === op
                       ? 'bg-blue-500 text-white'
-                      : 'bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-500'
+                      : 'bg-gray-600 text-white hover:bg-gray-500'
                   }`}
                 >
                   {op === 'add' ? '+' : op === 'subtract' ? '-' : op === 'multiply' ? '×' : '÷'}
@@ -115,7 +115,7 @@ function FractionCalculator() {
 
           <div className="space-y-4 mb-6">
             <div>
-              <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-semibold text-gray-300 mb-2">
                 First Fraction
               </label>
               <div className="flex items-center gap-2">
@@ -124,21 +124,21 @@ function FractionCalculator() {
                   value={num1}
                   onChange={(e) => setNum1(e.target.value)}
                   placeholder="Numerator"
-                  className="flex-1 px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                  className="flex-1 px-4 py-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-gray-700 text-white"
                 />
-                <span className="text-gray-600 dark:text-gray-400">/</span>
+                <span className="text-gray-400">/</span>
                 <input
                   type="number"
                   value={den1}
                   onChange={(e) => setDen1(e.target.value)}
                   placeholder="Denominator"
-                  className="flex-1 px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                  className="flex-1 px-4 py-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-gray-700 text-white"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-semibold text-gray-300 mb-2">
                 Second Fraction
               </label>
               <div className="flex items-center gap-2">
@@ -147,15 +147,15 @@ function FractionCalculator() {
                   value={num2}
                   onChange={(e) => setNum2(e.target.value)}
                   placeholder="Numerator"
-                  className="flex-1 px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                  className="flex-1 px-4 py-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-gray-700 text-white"
                 />
-                <span className="text-gray-600 dark:text-gray-400">/</span>
+                <span className="text-gray-400">/</span>
                 <input
                   type="number"
                   value={den2}
                   onChange={(e) => setDen2(e.target.value)}
                   placeholder="Denominator"
-                  className="flex-1 px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                  className="flex-1 px-4 py-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-gray-700 text-white"
                 />
               </div>
             </div>
@@ -177,20 +177,20 @@ function FractionCalculator() {
           </div>
 
           {result && (
-            <div className="mt-6 p-6 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/30 dark:to-purple-900/30 rounded-xl border-2 border-blue-200 dark:border-blue-800">
+            <div className="mt-6 p-6 bg-gradient-to-r from-blue-900/30 to-purple-900/30 rounded-xl border-2 border-blue-800">
               {result.error ? (
-                <div className="text-red-600 dark:text-red-400 text-center font-medium">
+                <div className="text-red-400 text-center font-medium">
                   {result.error}
                 </div>
               ) : (
                 <>
-                  <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-semibold text-gray-300 mb-2">
                     Result
                   </label>
                   <div className="text-3xl font-bold text-center bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-2">
                     {result.num} / {result.den}
                   </div>
-                  <div className="text-center text-gray-600 dark:text-gray-400">
+                  <div className="text-center text-gray-400">
                     Decimal: {result.decimal}
                   </div>
                 </>

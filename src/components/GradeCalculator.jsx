@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps, react-hooks/set-state-in-effect */
 import { useState, useEffect } from 'react';
 import jsPDF from 'jspdf';
 
@@ -113,7 +114,7 @@ function GradeCalculator() {
     setResult(null);
   };
 
-  const handleKeyDown = (e, index) => {
+  const handleKeyDown = (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
       addAssignment();

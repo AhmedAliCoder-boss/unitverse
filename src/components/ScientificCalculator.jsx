@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps, react-hooks/purity, react-hooks/immutability */
 import { useState, useEffect } from 'react';
 import '../css/calculator.css';
 

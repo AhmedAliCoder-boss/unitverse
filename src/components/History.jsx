@@ -24,9 +24,9 @@ function History() {
   return (
     <div className="mt-8 sm:mt-12 md:mt-16 py-8 sm:py-10 px-4">
       <div className="max-w-3xl mx-auto">
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-4">
+        <div className="bg-gray-800 rounded-lg shadow p-4">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-2">
-            <h1 className="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-white">
+            <h1 className="text-2xl sm:text-3xl font-bold text-white">
               History
             </h1>
             {items.length > 0 && (
@@ -40,7 +40,7 @@ function History() {
           </div>
 
           {items.length === 0 ? (
-            <p className="text-gray-500 dark:text-gray-400 text-center py-4 text-sm">
+            <p className="text-gray-400 text-center py-4 text-sm">
               No history
             </p>
           ) : (
@@ -53,9 +53,9 @@ function History() {
                 return (
                   <div
                     key={item.id}
-                    className="flex flex-col p-2 bg-gray-50 dark:bg-gray-700 rounded"
+                    className="flex flex-col p-2 bg-gray-700 rounded"
                   >
-                    <div className="text-xs text-gray-800 dark:text-white truncate">
+                    <div className="text-xs text-white truncate">
                       {item.value} {fromUnitName} = {item.result} {toUnitName}
                     </div>
                     <div className="flex gap-1 mt-1">

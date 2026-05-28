@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps, react-hooks/set-state-in-effect, react-hooks/immutability */
 import { useState, useRef, useEffect } from 'react';
 
 function ColorPicker() {
@@ -262,13 +263,6 @@ function ColorPicker() {
     });
   };
 
-  const updatePaletteColor = (index, newColor) => {
-    setPaletteColors(prev => {
-      const newPalette = [...prev];
-      newPalette[index] = { ...newPalette[index], ...newColor };
-      return newPalette;
-    });
-  };
 
   const getGradientCSS = () => {
     const colors = paletteColors.map(c => `rgba(${c.r}, ${c.g}, ${c.b}, ${c.a})`);
@@ -297,20 +291,20 @@ function ColorPicker() {
   return (
     <div className="mt-8 sm:mt-12 md:mt-16 py-8 sm:py-12 px-4">
       <div className="max-w-4xl mx-auto">
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
-          <h1 className="text-3xl font-bold text-gray-800 dark:text-white mb-6">
+        <div className="bg-gray-800 rounded-lg shadow p-6">
+          <h1 className="text-3xl font-bold text-white mb-6">
             Advanced Color Picker
           </h1>
           
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div>
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-300 mb-2">
                   Color Spectrum
                 </label>
                 <div
                   ref={spectrumRef}
-                  className="relative w-full h-48 rounded-lg cursor-pointer border-2 border-gray-300 dark:border-gray-600"
+                  className="relative w-full h-48 rounded-lg cursor-pointer border-2 border-gray-600"
                   style={{
                     background: `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent), hsl(${hue}, 100%, 50%)`
                   }}
@@ -331,12 +325,12 @@ function ColorPicker() {
               </div>
 
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-300 mb-2">
                   Hue
                 </label>
                 <div
                   ref={hueRef}
-                  className="relative w-full h-8 rounded-lg cursor-pointer border-2 border-gray-300 dark:border-gray-600"
+                  className="relative w-full h-8 rounded-lg cursor-pointer border-2 border-gray-600"
                   style={{
                     background: 'linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00 100%)'
                   }}
@@ -356,12 +350,12 @@ function ColorPicker() {
               </div>
 
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-gray-300 mb-2">
                   Alpha
                 </label>
                 <div
                   ref={alphaRef}
-                  className="relative w-full h-8 rounded-lg cursor-pointer border-2 border-gray-300 dark:border-gray-600"
+                  className="relative w-full h-8 rounded-lg cursor-pointer border-2 border-gray-600"
                   style={{
                     background: `linear-gradient(to right, transparent, rgb(${color.r}, ${color.g}, ${color.b})), 
                              repeating-conic-gradient(#808080 0% 25%, #fff 0% 50%) 50% / 16px 16px`
@@ -413,7 +407,7 @@ function ColorPicker() {
                       className={`px-3 py-1 rounded font-medium text-sm ${
                         activeTab === tab
                           ? 'bg-blue-500 text-white'
-                          : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300'
+                          : 'bg-gray-700 text-gray-300'
                       }`}
                     >
                       {tab.toUpperCase()}
@@ -425,14 +419,14 @@ function ColorPicker() {
                   <div className="space-y-2">
                     {['r', 'g', 'b'].map(channel => (
                       <div key={channel} className="flex items-center gap-2">
-                        <span className="w-8 font-bold text-gray-700 dark:text-gray-300">{channel.toUpperCase()}</span>
+                        <span className="w-8 font-bold text-gray-300">{channel.toUpperCase()}</span>
                         <input
                           type="number"
                           min="0"
                           max="255"
                           value={color[channel]}
                           onChange={(e) => handleRgbChange(channel, e.target.value)}
-                          className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                          className="flex-1 px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white"
                         />
                         <input
                           type="range"
@@ -455,14 +449,14 @@ function ColorPicker() {
                       { key: 'l', label: 'L', max: 100, unit: '%' }
                     ].map(({ key, label, max, unit }) => (
                       <div key={key} className="flex items-center gap-2">
-                        <span className="w-8 font-bold text-gray-700 dark:text-gray-300">{label}</span>
+                        <span className="w-8 font-bold text-gray-300">{label}</span>
                         <input
                           type="number"
                           min="0"
                           max={max}
                           value={Math.round(key === 'h' ? hue : key === 's' ? saturation : lightness)}
                           onChange={(e) => handleHslChange(key, e.target.value)}
-                          className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                          className="flex-1 px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white"
                         />
                         <input
                           type="range"
@@ -472,7 +466,7 @@ function ColorPicker() {
                           onChange={(e) => handleHslChange(key, e.target.value)}
                           className="w-24"
                         />
-                        <span className="w-8 text-gray-700 dark:text-gray-300">{unit}</span>
+                        <span className="w-8 text-gray-300">{unit}</span>
                       </div>
                     ))}
                   </div>
@@ -482,14 +476,14 @@ function ColorPicker() {
                   <div className="space-y-2">
                     {['c', 'm', 'y', 'k'].map(channel => (
                       <div key={channel} className="flex items-center gap-2">
-                        <span className="w-8 font-bold text-gray-700 dark:text-gray-300">{channel.toUpperCase()}</span>
+                        <span className="w-8 font-bold text-gray-300">{channel.toUpperCase()}</span>
                         <input
                           type="number"
                           min="0"
                           max="100"
                           value={Math.round(cmyk[channel])}
                           onChange={(e) => handleCmykChange(channel, e.target.value)}
-                          className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                          className="flex-1 px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white"
                         />
                         <input
                           type="range"
@@ -499,7 +493,7 @@ function ColorPicker() {
                           onChange={(e) => handleCmykChange(channel, e.target.value)}
                           className="w-24"
                         />
-                        <span className="w-8 text-gray-700 dark:text-gray-300">%</span>
+                        <span className="w-8 text-gray-300">%</span>
                       </div>
                     ))}
                   </div>
@@ -513,14 +507,14 @@ function ColorPicker() {
                       { key: 'b', label: 'B', min: -128, max: 127 }
                     ].map(({ key, label, min, max }) => (
                       <div key={key} className="flex items-center gap-2">
-                        <span className="w-8 font-bold text-gray-700 dark:text-gray-300">{label}</span>
+                        <span className="w-8 font-bold text-gray-300">{label}</span>
                         <input
                           type="number"
                           min={min}
                           max={max}
                           value={Math.round(lab[key])}
                           onChange={(e) => handleLabChange(key, e.target.value)}
-                          className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                          className="flex-1 px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white"
                         />
                         <input
                           type="range"
@@ -541,7 +535,7 @@ function ColorPicker() {
                       type="text"
                       value={hex}
                       onChange={(e) => handleHexChange(e.target.value)}
-                      className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white uppercase font-mono"
+                      className="flex-1 px-4 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white uppercase font-mono"
                       placeholder="#000000"
                     />
                     <button
@@ -555,8 +549,8 @@ function ColorPicker() {
 
                 {activeTab === 'palettes' && (
                   <div className="space-y-6">
-                    <div className="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 rounded-lg p-4">
-                      <h4 className="text-sm font-bold text-gray-800 dark:text-white mb-3 flex items-center gap-2">
+                    <div className="bg-gradient-to-r from-purple-900/20 to-pink-900/20 rounded-lg p-4">
+                      <h4 className="text-sm font-bold text-white mb-3 flex items-center gap-2">
                         <span>🎨</span> Palette Generator (Press Spacebar)
                       </h4>
                       
@@ -564,17 +558,17 @@ function ColorPicker() {
                         {paletteColors.map((c, index) => (
                           <div key={index} className="flex-1 relative group">
                             <div
-                              className="w-full h-24 rounded-lg cursor-pointer border-2 border-gray-300 dark:border-gray-600 transition-all hover:scale-105 hover:shadow-lg"
+                              className="w-full h-24 rounded-lg cursor-pointer border-2 border-gray-600 transition-all hover:scale-105 hover:shadow-lg"
                               style={{ backgroundColor: `rgba(${c.r}, ${c.g}, ${c.b}, ${c.a})` }}
                               onClick={() => setColor({ r: c.r, g: c.g, b: c.b, a: c.a })}
                             />
                             <button
                               onClick={(e) => { e.stopPropagation(); toggleLock(index); }}
-                              className="absolute top-2 right-2 w-6 h-6 rounded-full bg-white dark:bg-gray-800 shadow flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                              className="absolute top-2 right-2 w-6 h-6 rounded-full bg-gray-800 shadow flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
                             >
                               {c.locked ? '🔒' : '🔓'}
                             </button>
-                            <p className="text-xs text-center mt-1 font-mono text-gray-600 dark:text-gray-400">
+                            <p className="text-xs text-center mt-1 font-mono text-gray-400">
                               {rgbToHex(c.r, c.g, c.b)}
                             </p>
                           </div>
@@ -597,17 +591,17 @@ function ColorPicker() {
                       </div>
 
                       <div className="mb-4">
-                        <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
+                        <label className="block text-xs font-medium text-gray-300 mb-1">
                           Gradient Preview
                         </label>
                         <div
-                          className="w-full h-16 rounded-lg border-2 border-gray-300 dark:border-gray-600"
+                          className="w-full h-16 rounded-lg border-2 border-gray-600"
                           style={{ background: getGradientCSS() }}
                         />
                       </div>
 
                       <div>
-                        <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
+                        <label className="block text-xs font-medium text-gray-300 mb-1">
                           Gradient Direction: {gradientDirection}°
                         </label>
                         <input
@@ -622,19 +616,19 @@ function ColorPicker() {
                     </div>
 
                     <div className="space-y-4 max-h-96 overflow-y-auto">
-                      <h4 className="text-sm font-medium text-gray-700 dark:text-gray-300">Predefined Palettes</h4>
+                      <h4 className="text-sm font-medium text-gray-300">Predefined Palettes</h4>
                       {Object.entries(colorPalettes).map(([paletteName, paletteColors]) => (
                         <div key={paletteName}>
-                          <h4 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{paletteName}</h4>
+                          <h4 className="text-sm font-medium text-gray-300 mb-2">{paletteName}</h4>
                           <div className="space-y-2">
                             {paletteColors.map((colorGroup) => (
                               <div key={colorGroup.name}>
-                                <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">{colorGroup.name}</p>
+                                <p className="text-xs text-gray-400 mb-1">{colorGroup.name}</p>
                                 <div className="flex gap-1 flex-wrap">
                                   {colorGroup.colors.map((hexColor) => (
                                     <div
                                       key={hexColor}
-                                      className="w-8 h-8 rounded cursor-pointer hover:scale-110 transition-transform border border-gray-300 dark:border-gray-600"
+                                      className="w-8 h-8 rounded cursor-pointer hover:scale-110 transition-transform border border-gray-600"
                                       style={{ backgroundColor: hexColor }}
                                       onClick={() => handlePaletteColorClick(hexColor)}
                                       title={hexColor}
@@ -654,26 +648,26 @@ function ColorPicker() {
               <div className="grid grid-cols-2 gap-2 mb-4">
                 <button
                   onClick={() => copyToClipboard(rgba)}
-                  className="px-3 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 text-sm"
+                  className="px-3 py-2 bg-gray-700 text-gray-300 rounded-lg hover:bg-gray-600 text-sm"
                 >
                   Copy RGBA
                 </button>
                 <button
                   onClick={() => copyToClipboard(hsla)}
-                  className="px-3 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 text-sm"
+                  className="px-3 py-2 bg-gray-700 text-gray-300 rounded-lg hover:bg-gray-600 text-sm"
                 >
                   Copy HSLA
                 </button>
               </div>
 
-              <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg mb-4">
-                <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Color Preview</h3>
+              <div className="p-4 bg-gray-700 rounded-lg mb-4">
+                <h3 className="text-sm font-medium text-gray-300 mb-2">Color Preview</h3>
                 <div className="flex gap-4">
                   <div
-                    className="w-20 h-20 rounded-lg border-2 border-gray-300 dark:border-gray-600"
+                    className="w-20 h-20 rounded-lg border-2 border-gray-600"
                     style={{ backgroundColor: rgba }}
                   />
-                  <div className="space-y-1 text-xs text-gray-700 dark:text-gray-300">
+                  <div className="space-y-1 text-xs text-gray-300">
                     <p><strong>HEX:</strong> {hex}</p>
                     <p><strong>RGBA:</strong> {rgba}</p>
                     <p><strong>HSLA:</strong> {hsla}</p>
@@ -685,47 +679,47 @@ function ColorPicker() {
           </div>
 
           <div className="mt-6">
-            <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Color Harmony</h3>
+            <h3 className="text-sm font-medium text-gray-300 mb-2">Color Harmony</h3>
             <div className="grid grid-cols-4 sm:grid-cols-7 gap-2">
               <div className="text-center">
-                <div className="w-full h-12 rounded-lg border-2 border-gray-300 dark:border-gray-600 mb-1" style={{ backgroundColor: `rgb(${harmony.complementary.r}, ${harmony.complementary.g}, ${harmony.complementary.b})` }} />
-                <span className="text-xs text-gray-700 dark:text-gray-300">Complementary</span>
+                <div className="w-full h-12 rounded-lg border-2 border-gray-600 mb-1" style={{ backgroundColor: `rgb(${harmony.complementary.r}, ${harmony.complementary.g}, ${harmony.complementary.b})` }} />
+                <span className="text-xs text-gray-300">Complementary</span>
               </div>
               <div className="text-center">
-                <div className="w-full h-12 rounded-lg border-2 border-gray-300 dark:border-gray-600 mb-1" style={{ backgroundColor: `rgb(${harmony.analogous1.r}, ${harmony.analogous1.g}, ${harmony.analogous1.b})` }} />
-                <span className="text-xs text-gray-700 dark:text-gray-300">Analogous +30°</span>
+                <div className="w-full h-12 rounded-lg border-2 border-gray-600 mb-1" style={{ backgroundColor: `rgb(${harmony.analogous1.r}, ${harmony.analogous1.g}, ${harmony.analogous1.b})` }} />
+                <span className="text-xs text-gray-300">Analogous +30°</span>
               </div>
               <div className="text-center">
-                <div className="w-full h-12 rounded-lg border-2 border-gray-300 dark:border-gray-600 mb-1" style={{ backgroundColor: `rgb(${harmony.analogous2.r}, ${harmony.analogous2.g}, ${harmony.analogous2.b})` }} />
-                <span className="text-xs text-gray-700 dark:text-gray-300">Analogous -30°</span>
+                <div className="w-full h-12 rounded-lg border-2 border-gray-600 mb-1" style={{ backgroundColor: `rgb(${harmony.analogous2.r}, ${harmony.analogous2.g}, ${harmony.analogous2.b})` }} />
+                <span className="text-xs text-gray-300">Analogous -30°</span>
               </div>
               <div className="text-center">
-                <div className="w-full h-12 rounded-lg border-2 border-gray-300 dark:border-gray-600 mb-1" style={{ backgroundColor: `rgb(${harmony.triadic1.r}, ${harmony.triadic1.g}, ${harmony.triadic1.b})` }} />
-                <span className="text-xs text-gray-700 dark:text-gray-300">Triadic +120°</span>
+                <div className="w-full h-12 rounded-lg border-2 border-gray-600 mb-1" style={{ backgroundColor: `rgb(${harmony.triadic1.r}, ${harmony.triadic1.g}, ${harmony.triadic1.b})` }} />
+                <span className="text-xs text-gray-300">Triadic +120°</span>
               </div>
               <div className="text-center">
-                <div className="w-full h-12 rounded-lg border-2 border-gray-300 dark:border-gray-600 mb-1" style={{ backgroundColor: `rgb(${harmony.triadic2.r}, ${harmony.triadic2.g}, ${harmony.triadic2.b})` }} />
-                <span className="text-xs text-gray-700 dark:text-gray-300">Triadic +240°</span>
+                <div className="w-full h-12 rounded-lg border-2 border-gray-600 mb-1" style={{ backgroundColor: `rgb(${harmony.triadic2.r}, ${harmony.triadic2.g}, ${harmony.triadic2.b})` }} />
+                <span className="text-xs text-gray-300">Triadic +240°</span>
               </div>
               <div className="text-center">
-                <div className="w-full h-12 rounded-lg border-2 border-gray-300 dark:border-gray-600 mb-1" style={{ backgroundColor: `rgb(${harmony.split1.r}, ${harmony.split1.g}, ${harmony.split1.b})` }} />
-                <span className="text-xs text-gray-700 dark:text-gray-300">Split +150°</span>
+                <div className="w-full h-12 rounded-lg border-2 border-gray-600 mb-1" style={{ backgroundColor: `rgb(${harmony.split1.r}, ${harmony.split1.g}, ${harmony.split1.b})` }} />
+                <span className="text-xs text-gray-300">Split +150°</span>
               </div>
               <div className="text-center">
-                <div className="w-full h-12 rounded-lg border-2 border-gray-300 dark:border-gray-600 mb-1" style={{ backgroundColor: `rgb(${harmony.split2.r}, ${harmony.split2.g}, ${harmony.split2.b})` }} />
-                <span className="text-xs text-gray-700 dark:text-gray-300">Split -150°</span>
+                <div className="w-full h-12 rounded-lg border-2 border-gray-600 mb-1" style={{ backgroundColor: `rgb(${harmony.split2.r}, ${harmony.split2.g}, ${harmony.split2.b})` }} />
+                <span className="text-xs text-gray-300">Split -150°</span>
               </div>
             </div>
           </div>
 
           {recentColors.length > 0 && (
             <div className="mt-6">
-              <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Recent Colors</h3>
+              <h3 className="text-sm font-medium text-gray-300 mb-2">Recent Colors</h3>
               <div className="flex flex-wrap gap-2">
                 {recentColors.map((c, i) => (
                   <div
                     key={i}
-                    className="w-10 h-10 rounded-lg border-2 border-gray-300 dark:border-gray-600 cursor-pointer hover:scale-110 transition-transform"
+                    className="w-10 h-10 rounded-lg border-2 border-gray-600 cursor-pointer hover:scale-110 transition-transform"
                     style={{ backgroundColor: `rgba(${c.r}, ${c.g}, ${c.b}, ${c.a})` }}
                     onClick={() => setColor(c)}
                   />
@@ -736,12 +730,12 @@ function ColorPicker() {
 
           {savedColors.length > 0 && (
             <div className="mt-6">
-              <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Saved Colors</h3>
+              <h3 className="text-sm font-medium text-gray-300 mb-2">Saved Colors</h3>
               <div className="flex flex-wrap gap-2">
                 {savedColors.map((c, i) => (
                   <div
                     key={i}
-                    className="w-10 h-10 rounded-lg border-2 border-gray-300 dark:border-gray-600 cursor-pointer hover:scale-110 transition-transform"
+                    className="w-10 h-10 rounded-lg border-2 border-gray-600 cursor-pointer hover:scale-110 transition-transform"
                     style={{ backgroundColor: `rgba(${c.r}, ${c.g}, ${c.b}, ${c.a})` }}
                     onClick={() => setColor(c)}
                   />

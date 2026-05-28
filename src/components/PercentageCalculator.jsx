@@ -28,12 +28,13 @@ function PercentageCalculator() {
           setResult(`${(v1 / v2 * 100).toFixed(4)}%`);
         }
         break;
-      case 'increaseDecrease':
+      case 'increaseDecrease': {
         // Increase/Decrease X by Y%
         const increased = (v1 * (1 + v2 / 100)).toFixed(4);
         const decreased = (v1 * (1 - v2 / 100)).toFixed(4);
         setResult(`Increased: ${increased}, Decreased: ${decreased}`);
         break;
+      }
     }
   };
 
@@ -46,13 +47,13 @@ function PercentageCalculator() {
   return (
     <div className="mt-8 sm:mt-12 md:mt-16 py-8 sm:py-12 px-4">
       <div className="max-w-md mx-auto">
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-6">
+        <div className="bg-gray-800 rounded-2xl shadow-xl p-6">
           <h1 className="text-3xl font-bold text-center mb-6 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
             Percentage Calculator
           </h1>
 
           <div className="mb-6">
-            <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">
+            <label className="block text-sm font-semibold text-gray-300 mb-3">
               Calculation Type
             </label>
             <div className="grid grid-cols-1 gap-2">
@@ -61,7 +62,7 @@ function PercentageCalculator() {
                 className={`p-3 rounded-lg transition-all font-medium ${
                   mode === 'whatIs'
                     ? 'bg-blue-500 text-white'
-                    : 'bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-500'
+                    : 'bg-gray-600 text-white hover:bg-gray-500'
                 }`}
               >
                 What is X% of Y?
@@ -71,7 +72,7 @@ function PercentageCalculator() {
                 className={`p-3 rounded-lg transition-all font-medium ${
                   mode === 'whatPercent'
                     ? 'bg-blue-500 text-white'
-                    : 'bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-500'
+                    : 'bg-gray-600 text-white hover:bg-gray-500'
                 }`}
               >
                 X is what % of Y?
@@ -81,7 +82,7 @@ function PercentageCalculator() {
                 className={`p-3 rounded-lg transition-all font-medium ${
                   mode === 'increaseDecrease'
                     ? 'bg-blue-500 text-white'
-                    : 'bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-500'
+                    : 'bg-gray-600 text-white hover:bg-gray-500'
                 }`}
               >
                 Increase/Decrease X by Y%
@@ -93,7 +94,7 @@ function PercentageCalculator() {
             {mode === 'whatIs' && (
               <>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-semibold text-gray-300 mb-2">
                     What is
                   </label>
                   <input
@@ -101,11 +102,11 @@ function PercentageCalculator() {
                     value={value1}
                     onChange={(e) => setValue1(e.target.value)}
                     placeholder="Enter percentage"
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-4 py-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-gray-700 text-white"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-semibold text-gray-300 mb-2">
                     of
                   </label>
                   <input
@@ -113,7 +114,7 @@ function PercentageCalculator() {
                     value={value2}
                     onChange={(e) => setValue2(e.target.value)}
                     placeholder="Enter number"
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-4 py-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-gray-700 text-white"
                   />
                 </div>
               </>
@@ -122,7 +123,7 @@ function PercentageCalculator() {
             {mode === 'whatPercent' && (
               <>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-semibold text-gray-300 mb-2">
                     X is
                   </label>
                   <input
@@ -130,11 +131,11 @@ function PercentageCalculator() {
                     value={value1}
                     onChange={(e) => setValue1(e.target.value)}
                     placeholder="Enter number"
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-4 py-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-gray-700 text-white"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-semibold text-gray-300 mb-2">
                     what % of
                   </label>
                   <input
@@ -142,7 +143,7 @@ function PercentageCalculator() {
                     value={value2}
                     onChange={(e) => setValue2(e.target.value)}
                     placeholder="Enter number"
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-4 py-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-gray-700 text-white"
                   />
                 </div>
               </>
@@ -151,7 +152,7 @@ function PercentageCalculator() {
             {mode === 'increaseDecrease' && (
               <>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-semibold text-gray-300 mb-2">
                     Increase/Decrease
                   </label>
                   <input
@@ -159,11 +160,11 @@ function PercentageCalculator() {
                     value={value1}
                     onChange={(e) => setValue1(e.target.value)}
                     placeholder="Enter number"
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-4 py-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-gray-700 text-white"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-semibold text-gray-300 mb-2">
                     by
                   </label>
                   <input
@@ -171,7 +172,7 @@ function PercentageCalculator() {
                     value={value2}
                     onChange={(e) => setValue2(e.target.value)}
                     placeholder="Enter percentage"
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-4 py-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-gray-700 text-white"
                   />
                 </div>
               </>
@@ -194,8 +195,8 @@ function PercentageCalculator() {
           </div>
 
           {result && (
-            <div className="mt-6 p-6 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/30 dark:to-purple-900/30 rounded-xl border-2 border-blue-200 dark:border-blue-800">
-              <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+            <div className="mt-6 p-6 bg-gradient-to-r from-blue-900/30 to-purple-900/30 rounded-xl border-2 border-blue-800">
+              <label className="block text-sm font-semibold text-gray-300 mb-2">
                 Result
               </label>
               <div className="text-3xl font-bold text-center bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">

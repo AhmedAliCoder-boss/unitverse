@@ -31,13 +31,13 @@ function PasswordGenerator() {
   return (
     <div className="mt-8 sm:mt-12 md:mt-16 py-8 sm:py-12 px-4">
       <div className="max-w-md mx-auto">
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
-          <h1 className="text-2xl font-bold text-gray-800 dark:text-white mb-6">
+        <div className="bg-gray-800 rounded-lg shadow p-6">
+          <h1 className="text-2xl font-bold text-white mb-6">
             Password Generator
           </h1>
           
           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-gray-300 mb-2">
               Password Length: {length}
             </label>
             <input
@@ -58,7 +58,7 @@ function PasswordGenerator() {
                 onChange={(e) => setIncludeUppercase(e.target.checked)}
                 className="mr-2"
               />
-              <span className="text-sm text-gray-700 dark:text-gray-300">Include Uppercase</span>
+              <span className="text-sm text-gray-300">Include Uppercase</span>
             </label>
             <label className="flex items-center">
               <input
@@ -67,7 +67,7 @@ function PasswordGenerator() {
                 onChange={(e) => setIncludeLowercase(e.target.checked)}
                 className="mr-2"
               />
-              <span className="text-sm text-gray-700 dark:text-gray-300">Include Lowercase</span>
+              <span className="text-sm text-gray-300">Include Lowercase</span>
             </label>
             <label className="flex items-center">
               <input
@@ -76,7 +76,7 @@ function PasswordGenerator() {
                 onChange={(e) => setIncludeNumbers(e.target.checked)}
                 className="mr-2"
               />
-              <span className="text-sm text-gray-700 dark:text-gray-300">Include Numbers</span>
+              <span className="text-sm text-gray-300">Include Numbers</span>
             </label>
             <label className="flex items-center">
               <input
@@ -85,7 +85,7 @@ function PasswordGenerator() {
                 onChange={(e) => setIncludeSymbols(e.target.checked)}
                 className="mr-2"
               />
-              <span className="text-sm text-gray-700 dark:text-gray-300">Include Symbols</span>
+              <span className="text-sm text-gray-300">Include Symbols</span>
             </label>
           </div>
           
@@ -97,9 +97,9 @@ function PasswordGenerator() {
           </button>
           
           {password && (
-            <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+            <div className="p-4 bg-gray-700 rounded-lg">
               <div className="flex justify-between items-center">
-                <span className="text-lg font-mono text-gray-800 dark:text-white">{password}</span>
+                <span className="text-lg font-mono text-white">{password}</span>
                 <button
                   onClick={copyToClipboard}
                   className="px-3 py-1 bg-green-500 text-white rounded hover:bg-green-600 text-sm"

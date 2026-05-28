@@ -13,7 +13,7 @@ const loadState = () => {
       return undefined;
     }
     return JSON.parse(serializedState);
-  } catch (err) {
+  } catch {
     return undefined;
   }
 };
@@ -23,7 +23,7 @@ const saveState = (state) => {
   try {
     const serializedState = JSON.stringify(state);
     localStorage.setItem('unitverseState', serializedState);
-  } catch (err) {
+  } catch {
     // Ignore write errors
   }
 };

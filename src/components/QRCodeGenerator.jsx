@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 function QRCodeGenerator() {
   const [text, setText] = useState('');
@@ -6,34 +6,17 @@ function QRCodeGenerator() {
   const [metadata, setMetadata] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [previewMetadata, setPreviewMetadata] = useState(null);
-  const [previewLoading, setPreviewLoading] = useState(false);
+  const [previewMetadata, setPreviewMetadata] = useState(null); // eslint-disable-line no-unused-vars
+  const [previewLoading, setPreviewLoading] = useState(false); // eslint-disable-line no-unused-vars
 
   const isValidUrl = (string) => {
     try {
       new URL(string);
       return true;
-    } catch (_) {
+    } catch {
       return false;
     }
   };
-
-  // Auto-fetch metadata when URL is pasted/typed (WhatsApp-style preview)
-  useEffect(() => {
-    const timer = setTimeout(async () => {
-      if (isValidUrl(text)) {
-        setPreviewLoading(true);
-        setPreviewMetadata(null);
-        const meta = await fetchMetadata(text);
-        setPreviewMetadata(meta);
-        setPreviewLoading(false);
-      } else {
-        setPreviewMetadata(null);
-      }
-    }, 500); // Debounce to avoid too many requests while typing
-
-    return () => clearTimeout(timer);
-  }, [text]);
 
   const fetchMetadata = async (url) => {
     if (!isValidUrl(url)) return null;
@@ -108,7 +91,7 @@ function QRCodeGenerator() {
         domain: urlObj.hostname,
         url: url
       };
-    } catch (e) {
+    } catch {
       return null;
     }
   };
@@ -220,18 +203,18 @@ function QRCodeGenerator() {
   return (
     <div className="mt-8 sm:mt-12 md:mt-16 py-8 sm:py-12 px-4">
       <div className="max-w-lg mx-auto">
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8">
+        <div className="bg-gray-800 rounded-2xl shadow-xl p-8">
           <div className="text-center mb-8">
             <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-2">
               QR Code Generator
             </h1>
-            <p className="text-gray-600 dark:text-gray-400 text-sm">
+            <p className="text-gray-400 text-sm">
               Create beautiful QR codes with link preview
             </p>
           </div>
           
           <div className="mb-6">
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-gray-300 mb-2">
               Text or URL
             </label>
             <input
@@ -239,18 +222,18 @@ function QRCodeGenerator() {
               value={text}
               onChange={(e) => setText(e.target.value)}
               placeholder="Paste a link to see preview (e.g., https://example.com)"
-              className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white transition-all"
+              className="w-full px-4 py-3 border border-gray-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white transition-all"
             />
             
             {/* WhatsApp-style link preview */}
             {isValidUrl(text) && (
-              <div className="mt-3 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-xl p-4 border border-blue-200 dark:border-blue-800 transition-all">
+              <div className="mt-3 bg-gradient-to-br from-blue-900/20 to-purple-900/20 rounded-xl p-4 border border-blue-800 transition-all">
                 {previewLoading ? (
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-gray-200 dark:bg-gray-700 rounded-lg animate-pulse"></div>
+                    <div className="w-10 h-10 bg-gray-700 rounded-lg animate-pulse"></div>
                     <div className="flex-1 space-y-2">
-                      <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-3/4 animate-pulse"></div>
-                      <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-1/2 animate-pulse"></div>
+                      <div className="h-4 bg-gray-700 rounded w-3/4 animate-pulse"></div>
+                      <div className="h-3 bg-gray-700 rounded w-1/2 animate-pulse"></div>
                     </div>
                   </div>
                 ) : previewMetadata ? (
@@ -259,19 +242,19 @@ function QRCodeGenerator() {
                       <img 
                         src={previewMetadata.favicon} 
                         alt="Favicon" 
-                        className="w-10 h-10 rounded-lg bg-white dark:bg-gray-700 p-1.5 shadow-md flex-shrink-0"
+                        className="w-10 h-10 rounded-lg bg-gray-700 p-1.5 shadow-md flex-shrink-0"
                         onError={(e) => e.target.style.display = 'none'}
                       />
                     )}
                     <div className="flex-1 min-w-0">
-                      <h3 className="font-semibold text-gray-900 dark:text-white text-sm mb-0.5 truncate">
+                      <h3 className="font-semibold text-white text-sm mb-0.5 truncate">
                         {previewMetadata.title}
                       </h3>
-                      <p className="text-xs text-blue-600 dark:text-blue-400 mb-1 truncate">
+                      <p className="text-xs text-blue-400 mb-1 truncate">
                         {previewMetadata.domain}
                       </p>
                       {previewMetadata.description && (
-                        <p className="text-xs text-gray-600 dark:text-gray-400 line-clamp-2">
+                        <p className="text-xs text-gray-400 line-clamp-2">
                           {previewMetadata.description}
                         </p>
                       )}
@@ -279,12 +262,12 @@ function QRCodeGenerator() {
                   </div>
                 ) : (
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-gray-200 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+                    <div className="w-10 h-10 bg-gray-700 rounded-lg flex items-center justify-center">
                       <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
                       </svg>
                     </div>
-                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                    <p className="text-sm text-gray-400">
                       {new URL(text).hostname}
                     </p>
                   </div>
@@ -294,8 +277,8 @@ function QRCodeGenerator() {
           </div>
           
           {error && (
-            <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
-              <p className="text-red-600 dark:text-red-400 text-sm">{error}</p>
+            <div className="mb-4 p-3 bg-red-900/20 border border-red-800 rounded-lg">
+              <p className="text-red-400 text-sm">{error}</p>
             </div>
           )}
           
@@ -309,14 +292,14 @@ function QRCodeGenerator() {
           
           {qrCode && (
             <div className="space-y-6">
-              <div className="bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800 rounded-2xl p-6 shadow-inner">
+              <div className="bg-gradient-to-br from-gray-700 to-gray-800 rounded-2xl p-6 shadow-inner">
                 <div className="flex flex-col items-center">
                   <div className="relative group">
                     <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl blur opacity-25 group-hover:opacity-40 transition-opacity"></div>
                     <img 
                       src={qrCode} 
                       alt="QR Code" 
-                      className="relative rounded-xl shadow-lg border-4 border-white dark:border-gray-700"
+                      className="relative rounded-xl shadow-lg border-4 border-gray-700"
                     />
                   </div>
                   
@@ -334,30 +317,30 @@ function QRCodeGenerator() {
               </div>
 
               {isValidUrl(text) && (
-                <div className="bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-2xl p-6 border border-blue-200 dark:border-blue-800">
+                <div className="bg-gradient-to-br from-blue-900/20 to-purple-900/20 rounded-2xl p-6 border border-blue-800">
                   <div className="flex items-start gap-4">
                     {(metadata?.favicon) && (
                       <img 
                         src={metadata.favicon} 
                         alt="Favicon" 
-                        className="w-12 h-12 rounded-lg bg-white dark:bg-gray-700 p-2 shadow-md"
+                        className="w-12 h-12 rounded-lg bg-gray-700 p-2 shadow-md"
                         onError={(e) => e.target.style.display = 'none'}
                       />
                     )}
                     <div className="flex-1">
-                      <h3 className="font-semibold text-gray-900 dark:text-white mb-1">
+                      <h3 className="font-semibold text-white mb-1">
                         {metadata?.title || new URL(text).hostname}
                       </h3>
-                      <p className="text-sm text-blue-600 dark:text-blue-400 mb-2">
+                      <p className="text-sm text-blue-400 mb-2">
                         {metadata?.domain || new URL(text).hostname}
                       </p>
                       {metadata?.description && (
-                        <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-2">
+                        <p className="text-sm text-gray-400 line-clamp-2">
                           {metadata.description}
                         </p>
                       )}
                       {!metadata && (
-                        <p className="text-sm text-gray-500 dark:text-gray-400">
+                        <p className="text-sm text-gray-400">
                           Loading preview...
                         </p>
                       )}
@@ -367,7 +350,7 @@ function QRCodeGenerator() {
                     href={text} 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-2 text-sm text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium"
+                    className="mt-4 inline-flex items-center gap-2 text-sm text-blue-400 hover:text-blue-300 font-medium"
                   >
                     Visit Link
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

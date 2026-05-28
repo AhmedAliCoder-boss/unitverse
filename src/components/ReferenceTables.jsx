@@ -30,7 +30,7 @@ function ReferenceTables() {
   return (
     <div className="mt-8 sm:mt-12 md:mt-16 py-8 sm:py-12 px-4">
       <div className="max-w-6xl mx-auto">
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-6">
+        <div className="bg-gray-800 rounded-2xl shadow-xl p-6">
           <h1 className="text-3xl font-bold text-center mb-6 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
             Conversion Charts
           </h1>
@@ -42,7 +42,7 @@ function ReferenceTables() {
               className={`px-4 py-2 rounded-lg font-medium transition-all ${
                 activeTab === 'ascii'
                   ? 'bg-blue-500 text-white'
-                  : 'bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-500'
+                  : 'bg-gray-600 text-white hover:bg-gray-500'
               }`}
             >
               ASCII Table
@@ -52,7 +52,7 @@ function ReferenceTables() {
               className={`px-4 py-2 rounded-lg font-medium transition-all ${
                 activeTab === 'rgb'
                   ? 'bg-blue-500 text-white'
-                  : 'bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-500'
+                  : 'bg-gray-600 text-white hover:bg-gray-500'
               }`}
             >
               RGB Color Codes
@@ -62,7 +62,7 @@ function ReferenceTables() {
               className={`px-4 py-2 rounded-lg font-medium transition-all ${
                 activeTab === 'html'
                   ? 'bg-blue-500 text-white'
-                  : 'bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-500'
+                  : 'bg-gray-600 text-white hover:bg-gray-500'
               }`}
             >
               HTML Entities
@@ -72,7 +72,7 @@ function ReferenceTables() {
               className={`px-4 py-2 rounded-lg font-medium transition-all ${
                 activeTab === 'math'
                   ? 'bg-blue-500 text-white'
-                  : 'bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-500'
+                  : 'bg-gray-600 text-white hover:bg-gray-500'
               }`}
             >
               Math Constants
@@ -82,7 +82,7 @@ function ReferenceTables() {
               className={`px-4 py-2 rounded-lg font-medium transition-all ${
                 activeTab === 'chemistry'
                   ? 'bg-blue-500 text-white'
-                  : 'bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-500'
+                  : 'bg-gray-600 text-white hover:bg-gray-500'
               }`}
             >
               Chemical Elements
@@ -92,7 +92,7 @@ function ReferenceTables() {
               className={`px-4 py-2 rounded-lg font-medium transition-all ${
                 activeTab === 'units'
                   ? 'bg-blue-500 text-white'
-                  : 'bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-500'
+                  : 'bg-gray-600 text-white hover:bg-gray-500'
               }`}
             >
               Unit Conversions
@@ -106,7 +106,7 @@ function ReferenceTables() {
               placeholder="Search..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+              className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-gray-700 text-white"
             />
           </div>
 

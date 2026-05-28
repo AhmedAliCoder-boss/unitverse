@@ -130,37 +130,37 @@ function AgeCalculator() {
   return (
     <div className="mt-8 sm:mt-12 md:mt-16 py-8 sm:py-12 px-4">
       <div className="max-w-2xl mx-auto">
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
-          <h1 className="text-2xl font-bold text-gray-800 dark:text-white mb-6">
+        <div className="bg-gray-800 rounded-lg shadow p-6">
+          <h1 className="text-2xl font-bold text-white mb-6">
             Age Calculator
           </h1>
           
           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-gray-300 mb-2">
               Date of Birth
             </label>
             <input
               type="date"
               value={birthDate}
               onChange={(e) => setBirthDate(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+              className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white"
             />
           </div>
 
           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-gray-300 mb-2">
               End Date (optional) - Calculate age as of this date
             </label>
             <input
               type="date"
               value={endDate}
               onChange={(e) => setEndDate(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+              className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white"
             />
           </div>
 
           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className="block text-sm font-medium text-gray-300 mb-2">
               Target Age (optional) - Find when you'll reach this age
             </label>
             <input
@@ -168,7 +168,7 @@ function AgeCalculator() {
               value={targetAge}
               onChange={(e) => setTargetAge(e.target.value)}
               placeholder="e.g., 25"
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+              className="w-full px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white"
             />
           </div>
           
@@ -181,12 +181,12 @@ function AgeCalculator() {
           
           {result && (
             <div className="mt-6 space-y-4">
-              <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-3">
+              <div className="p-4 bg-gray-700 rounded-lg">
+                <h3 className="text-lg font-semibold text-white mb-3">
                   Your Age
                 </h3>
-                <div className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">
+                <div className="space-y-2 text-sm text-gray-300">
+                  <p className="text-xs text-gray-400 mb-2">
                     Calculated as of: <strong>{result.calculationDate.toLocaleDateString()}</strong>
                   </p>
                   <p><strong>{result.years}</strong> years, <strong>{result.months}</strong> months, <strong>{result.days}</strong> days</p>
@@ -199,11 +199,11 @@ function AgeCalculator() {
                 </div>
               </div>
 
-              <div className="p-4 bg-blue-50 dark:bg-blue-900 rounded-lg">
-                <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-3">
+              <div className="p-4 bg-blue-900 rounded-lg">
+                <h3 className="text-lg font-semibold text-white mb-3">
                   Birthday Information
                 </h3>
-                <div className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
+                <div className="space-y-2 text-sm text-gray-300">
                   <p>Born on a <strong>{result.dayOfWeek}</strong></p>
                   <p>Zodiac Sign: <strong>{result.zodiacSign}</strong></p>
                   <p>Chinese Zodiac: <strong>{result.chineseZodiac}</strong></p>
@@ -213,28 +213,28 @@ function AgeCalculator() {
               </div>
 
               {result.targetAgeResult && (
-                <div className="p-4 bg-green-50 dark:bg-green-900 rounded-lg">
-                  <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-3">
+                <div className="p-4 bg-green-900 rounded-lg">
+                  <h3 className="text-lg font-semibold text-white mb-3">
                     Target Age: {result.targetAgeResult.age}
                   </h3>
-                  <div className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
+                  <div className="space-y-2 text-sm text-gray-300">
                     <p>You will turn <strong>{result.targetAgeResult.age}</strong> on: <strong>{result.targetAgeResult.date.toLocaleDateString()}</strong></p>
                     <p>Days until then: <strong>{result.targetAgeResult.days.toLocaleString()}</strong></p>
                   </div>
                 </div>
               )}
 
-              <div className="p-4 bg-purple-50 dark:bg-purple-900 rounded-lg">
-                <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-3">
+              <div className="p-4 bg-purple-900 rounded-lg">
+                <h3 className="text-lg font-semibold text-white mb-3">
                   Life Milestones
                 </h3>
-                <div className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
+                <div className="space-y-2 text-sm text-gray-300">
                   {result.milestones.map((milestone) => {
                     const isPast = milestone.date < new Date();
                     return (
                       <p key={milestone.age}>
                         <strong>{milestone.name}</strong>: {milestone.date.toLocaleDateString()} 
-                        {isPast && <span className="text-green-600 dark:text-green-400 ml-2">✓ Reached</span>}
+                        {isPast && <span className="text-green-400 ml-2">✓ Reached</span>}
                         {!isPast && <span className="text-gray-500 ml-2">({Math.ceil((milestone.date - new Date()) / (1000 * 60 * 60 * 24))} days away)</span>}
                       </p>
                     );

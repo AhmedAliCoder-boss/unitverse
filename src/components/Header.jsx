@@ -1,14 +1,11 @@
 import { useSelector, useDispatch } from 'react-redux';
 import { setCurrentView } from '../redux/slices/uiSlice';
-import { toggleTheme } from '../redux/slices/themeSlice';
 import { useState, useEffect, useRef } from 'react';
 import '../css/header.css';
-import ThemeButton from './themebutton';
 
 function Header() {
   const dispatch = useDispatch();
   const { currentView } = useSelector((state) => state.ui);
-  const { theme } = useSelector((state) => state.theme);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchExpanded, setSearchExpanded] = useState(false);
@@ -31,50 +28,6 @@ function Header() {
     };
   }, [moreDropdownOpen]);
 
-  const viewTitles = {
-    home: 'Home',
-    converter: 'Unit Converter',
-    history: 'Conversion History',
-    favorites: 'Favorite Conversions',
-    calculator: 'Scientific Calculator',
-    percentage: 'Percentage Calculator',
-    bmi: 'BMI Calculator',
-    reference: 'Conversion Charts',
-    fraction: 'Fraction Calculator',
-    average: 'Average Calculator',
-    grade: 'Grade Calculator',
-    gpa: 'GPA Calculator',
-    mortgage: 'Mortgage Calculator',
-    compound: 'Compound Interest Calculator',
-    notepad: 'Online Notepad',
-    age: 'Age Calculator',
-    date: 'Date Calculator',
-    timecalc: 'Time Calculator',
-    speed: 'Speed Calculator',
-    fuel: 'Fuel Calculator',
-    loan: 'Loan Calculator',
-    investment: 'Investment Calculator',
-    savings: 'Savings Calculator',
-    discount: 'Discount Calculator',
-    tip: 'Tip Calculator',
-    area: 'Area Calculator',
-    volume: 'Volume Calculator',
-    perimeter: 'Perimeter Calculator',
-    ratio: 'Ratio Calculator',
-    percentagechange: 'Percentage Change Calculator',
-    markup: 'Markup Calculator',
-    margin: 'Margin Calculator',
-    breakeven: 'Breakeven Calculator',
-    stopwatch: 'Stopwatch',
-    timer: 'Timer',
-    countdown: 'Countdown',
-    worldclock: 'World Clock',
-    temperature: 'Temperature Converter',
-    password: 'Password Generator',
-    qrcode: 'QR Code Generator',
-    colorpicker: 'Color Picker',
-  };
-
   const handleViewChange = (view) => {
     dispatch(setCurrentView(view));
     setMobileMenuOpen(false);
@@ -96,7 +49,7 @@ function Header() {
   };
 
   return (
-    <header className="app-header">
+    <header className="app-header mt-4">
       <div className="header-container">
         
         {/* Logo */}
@@ -396,6 +349,35 @@ function Header() {
                     </button>
                   </div>
                 </div>
+                <div className="dropdown-section">
+                  <h3 className="dropdown-category">Info</h3>
+                  <div className="dropdown-grid">
+                    <button 
+                      className={`dropdown-grid-btn ${currentView === 'privacy' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('privacy')}
+                    >
+                      Privacy Policy
+                    </button>
+                    <button 
+                      className={`dropdown-grid-btn ${currentView === 'terms' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('terms')}
+                    >
+                      Terms of Service
+                    </button>
+                    <button 
+                      className={`dropdown-grid-btn ${currentView === 'contact' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('contact')}
+                    >
+                      Contact
+                    </button>
+                    <button 
+                      className={`dropdown-grid-btn ${currentView === 'dev' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('dev')}
+                    >
+                      Developer Info
+                    </button>
+                  </div>
+                </div>
               </div>
             </li>
           </ul>
@@ -419,8 +401,6 @@ function Header() {
               </svg>
             </button>
           </div>
-          
-          <ThemeButton />
 
           <div className="info-badge info-badge-blue">
             42+ Categories
