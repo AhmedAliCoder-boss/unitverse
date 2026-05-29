@@ -1,11 +1,10 @@
-import { useDispatch } from 'react-redux';
-import { setCurrentView } from '../redux/slices/uiSlice';
+import { useNavigate } from 'react-router-dom';
 
 function TermsOfServices() {
-  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const navigateTo = (view) => {
-    dispatch(setCurrentView(view));
+    navigate(`/${view}`);
   };
   return (
     <div className="max-w-4xl mx-auto py-8 px-4">

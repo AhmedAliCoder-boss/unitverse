@@ -49,121 +49,69 @@ import Contact from './components/Contact';
 import Dev from './components/Dev';
 import NotFound from './components/NotFound';
 import ErrorBoundary from './components/ErrorBoundary';
-import { useSelector } from 'react-redux';
+import { Routes, Route } from 'react-router-dom';
 import { useEffect } from 'react';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 function AppContent() {
-  const { currentView } = useSelector((state) => state.ui);
-
   // Always apply dark theme
   useEffect(() => {
     document.documentElement.classList.add('dark');
   }, []);
 
-  const renderView = () => {
-    switch (currentView) {
-      case 'home':
-        return <Home />;
-      case 'converter':
-        return <UnitConverter />;
-      case 'history':
-        return <History />;
-      case 'favorites':
-        return <Favorites />;
-      case 'calculator':
-        return <ScientificCalculator />;
-      case 'percentage':
-        return <PercentageCalculator />;
-      case 'bmi':
-        return <BMICalculator />;
-      case 'reference':
-        return <ReferenceTables />;
-      case 'fraction':
-        return <FractionCalculator />;
-      case 'average':
-        return <AverageCalculator />;
-      case 'grade':
-        return <GradeCalculator />;
-      case 'gpa':
-        return <GPACalculator />;
-      case 'mortgage':
-        return <MortgageCalculator />;
-      case 'compound':
-        return <CompoundInterestCalculator />;
-      case 'notepad':
-        return <OnlineNotepad />;
-      case 'age':
-        return <AgeCalculator />;
-      case 'date':
-        return <DateCalculator />;
-      case 'timecalc':
-        return <TimeCalculator />;
-      case 'speed':
-        return <SpeedCalculator />;
-      case 'fuel':
-        return <FuelCalculator />;
-      case 'loan':
-        return <LoanCalculator />;
-      case 'investment':
-        return <InvestmentCalculator />;
-      case 'savings':
-        return <SavingsCalculator />;
-      case 'discount':
-        return <DiscountCalculator />;
-      case 'tip':
-        return <TipCalculator />;
-      case 'area':
-        return <AreaCalculator />;
-      case 'volume':
-        return <VolumeCalculator />;
-      case 'perimeter':
-        return <PerimeterCalculator />;
-      case 'ratio':
-        return <RatioCalculator />;
-      case 'percentagechange':
-        return <PercentageChangeCalculator />;
-      case 'markup':
-        return <MarkupCalculator />;
-      case 'margin':
-        return <MarginCalculator />;
-      case 'breakeven':
-        return <BreakevenCalculator />;
-      case 'stopwatch':
-        return <Stopwatch />;
-      case 'timer':
-        return <Timer />;
-      case 'countdown':
-        return <Countdown />;
-      case 'worldclock':
-        return <WorldClock />;
-      case 'temperature':
-        return <TemperatureConverter />;
-      case 'password':
-        return <PasswordGenerator />;
-      case 'qrcode':
-        return <QRCodeGenerator />;
-      case 'colorpicker':
-        return <ColorPicker />;
-      case 'privacy':
-        return <PrivacyPolicy />;
-      case 'terms':
-        return <TermsOfServices />;
-      case 'contact':
-        return <Contact />;
-      case 'dev':
-        return <Dev />;
-      default:
-        return <NotFound />;
-    }
-  };
-
   return (
     <div className="flex flex-col min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
       <Header />
       <main className="flex-1 px-4 sm:px-6">
-        {renderView()}
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/converter" element={<UnitConverter />} />
+          <Route path="/history" element={<History />} />
+          <Route path="/favorites" element={<Favorites />} />
+          <Route path="/calculator" element={<ScientificCalculator />} />
+          <Route path="/percentage" element={<PercentageCalculator />} />
+          <Route path="/bmi" element={<BMICalculator />} />
+          <Route path="/reference" element={<ReferenceTables />} />
+          <Route path="/fraction" element={<FractionCalculator />} />
+          <Route path="/average" element={<AverageCalculator />} />
+          <Route path="/grade" element={<GradeCalculator />} />
+          <Route path="/gpa" element={<GPACalculator />} />
+          <Route path="/mortgage" element={<MortgageCalculator />} />
+          <Route path="/compound" element={<CompoundInterestCalculator />} />
+          <Route path="/notepad" element={<OnlineNotepad />} />
+          <Route path="/age" element={<AgeCalculator />} />
+          <Route path="/date" element={<DateCalculator />} />
+          <Route path="/timecalc" element={<TimeCalculator />} />
+          <Route path="/speed" element={<SpeedCalculator />} />
+          <Route path="/fuel" element={<FuelCalculator />} />
+          <Route path="/loan" element={<LoanCalculator />} />
+          <Route path="/investment" element={<InvestmentCalculator />} />
+          <Route path="/savings" element={<SavingsCalculator />} />
+          <Route path="/discount" element={<DiscountCalculator />} />
+          <Route path="/tip" element={<TipCalculator />} />
+          <Route path="/area" element={<AreaCalculator />} />
+          <Route path="/volume" element={<VolumeCalculator />} />
+          <Route path="/perimeter" element={<PerimeterCalculator />} />
+          <Route path="/ratio" element={<RatioCalculator />} />
+          <Route path="/percentagechange" element={<PercentageChangeCalculator />} />
+          <Route path="/markup" element={<MarkupCalculator />} />
+          <Route path="/margin" element={<MarginCalculator />} />
+          <Route path="/breakeven" element={<BreakevenCalculator />} />
+          <Route path="/stopwatch" element={<Stopwatch />} />
+          <Route path="/timer" element={<Timer />} />
+          <Route path="/countdown" element={<Countdown />} />
+          <Route path="/worldclock" element={<WorldClock />} />
+          <Route path="/temperature" element={<TemperatureConverter />} />
+          <Route path="/password" element={<PasswordGenerator />} />
+          <Route path="/qrcode" element={<QRCodeGenerator />} />
+          <Route path="/colorpicker" element={<ColorPicker />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
+          <Route path="/terms" element={<TermsOfServices />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/dev" element={<Dev />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </main>
       <Footer />
       <ToastContainer position="bottom-right" autoClose={3000} />

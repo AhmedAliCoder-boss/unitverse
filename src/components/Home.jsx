@@ -1,8 +1,7 @@
-import { useDispatch } from 'react-redux';
-import { setCurrentView } from '../redux/slices/uiSlice';
+import { useNavigate } from 'react-router-dom';
 
 function Home() {
-  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const calculators = [
     {
@@ -100,7 +99,7 @@ function Home() {
                 {section.items.map((item, itemIndex) => (
                   <button
                     key={itemIndex}
-                    onClick={() => dispatch(setCurrentView(item.view))}
+                    onClick={() => navigate(`/${item.view}`)}
                     className="h-24 p-3 bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 text-left border border-gray-700 hover:border-blue-400 group flex flex-col items-center justify-center"
                   >
                     <span className="text-3xl group-hover:scale-110 transition-transform mb-2">

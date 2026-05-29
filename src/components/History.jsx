@@ -1,11 +1,12 @@
 import { useSelector, useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import { unitCategories } from '../utils/conversionUtils';
 import { removeFromHistory, clearHistory } from '../redux/slices/historySlice';
 import { setAll } from '../redux/slices/conversionSlice';
-import { setCurrentView } from '../redux/slices/uiSlice';
 
 function History() {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { items } = useSelector((state) => state.history);
 
   const handleRemove = (id) => {
@@ -18,7 +19,7 @@ function History() {
 
   const handleLoadConversion = (item) => {
     dispatch(setAll(item));
-    dispatch(setCurrentView('converter'));
+    navigate('/converter');
   };
 
   return (

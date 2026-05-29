@@ -1,12 +1,11 @@
 import { useState } from 'react';
-import { useDispatch } from 'react-redux';
-import { setCurrentView } from '../redux/slices/uiSlice';
+import { useNavigate } from 'react-router-dom';
 
 function Contact() {
-  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const navigateTo = (view) => {
-    dispatch(setCurrentView(view));
+    navigate(`/${view}`);
   };
   const [formData, setFormData] = useState({
     name: '',

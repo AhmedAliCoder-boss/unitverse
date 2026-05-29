@@ -1,11 +1,10 @@
-import { useSelector, useDispatch } from 'react-redux';
-import { setCurrentView } from '../redux/slices/uiSlice';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react';
 import '../css/header.css';
 
 function Header() {
-  const dispatch = useDispatch();
-  const { currentView } = useSelector((state) => state.ui);
+  const location = useLocation();
+  const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchExpanded, setSearchExpanded] = useState(false);
@@ -28,8 +27,8 @@ function Header() {
     };
   }, [moreDropdownOpen]);
 
-  const handleViewChange = (view) => {
-    dispatch(setCurrentView(view));
+  const handleViewChange = (path) => {
+    navigate(path);
     setMobileMenuOpen(false);
     setMoreDropdownOpen(false);
   };
@@ -67,44 +66,44 @@ function Header() {
         <nav>
           <ul className={`nav-links ${mobileMenuOpen ? 'active' : ''}`}>
             <li>
-              <button 
-                className={currentView === 'home' ? 'active' : ''}
-                onClick={() => handleViewChange('home')}
+              <button
+                className={location.pathname === '/' ? 'active' : ''}
+                onClick={() => handleViewChange('/')}
               >
                 Home
               </button>
             </li>
             <li>
-              <button 
-                className={currentView === 'converter' ? 'active' : ''}
-                onClick={() => handleViewChange('converter')}
+              <button
+                className={location.pathname === '/converter' ? 'active' : ''}
+                onClick={() => handleViewChange('/converter')}
               >
                 Converter
               </button>
             </li>
-            
+
             <li>
-              <button 
-                className={currentView === 'history' ? 'active' : ''}
-                onClick={() => handleViewChange('history')}
+              <button
+                className={location.pathname === '/history' ? 'active' : ''}
+                onClick={() => handleViewChange('/history')}
               >
                 History
               </button>
             </li>
 
             <li>
-              <button 
-                className={currentView === 'favorites' ? 'active' : ''}
-                onClick={() => handleViewChange('favorites')}
+              <button
+                className={location.pathname === '/favorites' ? 'active' : ''}
+                onClick={() => handleViewChange('/favorites')}
               >
                 Favorites
               </button>
             </li>
 
             <li>
-              <button 
-                className={currentView === 'calculator' ? 'active' : ''}
-                onClick={() => handleViewChange('calculator')}
+              <button
+                className={location.pathname === '/calculator' ? 'active' : ''}
+                onClick={() => handleViewChange('/calculator')}
               >
                 Calculator
               </button>
@@ -123,162 +122,163 @@ function Header() {
               </button>
               
               <div className={`dropdown-menu ${moreDropdownOpen ? 'active' : ''}`}>
-                <div className="dropdown-section">
-                  <h3 className="dropdown-category">Calculators</h3>
-                  <div className="dropdown-grid">
+                <div className="dropdown-sections-container">
+                  <div className="dropdown-section">
+                    <h3 className="dropdown-category">Calculators</h3>
+                    <div className="dropdown-grid">
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'percentage' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('percentage')}
+                      className={`dropdown-grid-btn ${location.pathname === '/percentage' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/percentage')}
                     >
                       Percentage
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'bmi' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('bmi')}
+                      className={`dropdown-grid-btn ${location.pathname === '/bmi' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/bmi')}
                     >
                       BMI
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'fraction' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('fraction')}
+                      className={`dropdown-grid-btn ${location.pathname === '/fraction' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/fraction')}
                     >
                       Fraction
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'average' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('average')}
+                      className={`dropdown-grid-btn ${location.pathname === '/average' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/average')}
                     >
                       Average
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'grade' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('grade')}
+                      className={`dropdown-grid-btn ${location.pathname === '/grade' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/grade')}
                     >
                       Grade
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'gpa' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('gpa')}
+                      className={`dropdown-grid-btn ${location.pathname === '/gpa' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/gpa')}
                     >
                       GPA
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'mortgage' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('mortgage')}
+                      className={`dropdown-grid-btn ${location.pathname === '/mortgage' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/mortgage')}
                     >
                       Mortgage
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'compound' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('compound')}
+                      className={`dropdown-grid-btn ${location.pathname === '/compound' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/compound')}
                     >
                       Compound Interest
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'age' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('age')}
+                      className={`dropdown-grid-btn ${location.pathname === '/age' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/age')}
                     >
                       Age
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'date' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('date')}
+                      className={`dropdown-grid-btn ${location.pathname === '/date' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/date')}
                     >
                       Date
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'timecalc' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('timecalc')}
+                      className={`dropdown-grid-btn ${location.pathname === '/timecalc' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/timecalc')}
                     >
                       Time
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'speed' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('speed')}
+                      className={`dropdown-grid-btn ${location.pathname === '/speed' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/speed')}
                     >
                       Speed
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'fuel' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('fuel')}
+                      className={`dropdown-grid-btn ${location.pathname === '/fuel' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/fuel')}
                     >
                       Fuel
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'loan' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('loan')}
+                      className={`dropdown-grid-btn ${location.pathname === '/loan' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/loan')}
                     >
                       Loan
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'investment' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('investment')}
+                      className={`dropdown-grid-btn ${location.pathname === '/investment' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/investment')}
                     >
                       Investment
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'savings' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('savings')}
+                      className={`dropdown-grid-btn ${location.pathname === '/savings' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/savings')}
                     >
                       Savings
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'discount' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('discount')}
+                      className={`dropdown-grid-btn ${location.pathname === '/discount' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/discount')}
                     >
                       Discount
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'tip' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('tip')}
+                      className={`dropdown-grid-btn ${location.pathname === '/tip' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/tip')}
                     >
                       Tip
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'area' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('area')}
+                      className={`dropdown-grid-btn ${location.pathname === '/area' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/area')}
                     >
                       Area
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'volume' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('volume')}
+                      className={`dropdown-grid-btn ${location.pathname === '/volume' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/volume')}
                     >
                       Volume
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'perimeter' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('perimeter')}
+                      className={`dropdown-grid-btn ${location.pathname === '/perimeter' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/perimeter')}
                     >
                       Perimeter
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'ratio' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('ratio')}
+                      className={`dropdown-grid-btn ${location.pathname === '/ratio' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/ratio')}
                     >
                       Ratio
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'percentagechange' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('percentagechange')}
+                      className={`dropdown-grid-btn ${location.pathname === '/percentagechange' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/percentagechange')}
                     >
                       % Change
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'markup' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('markup')}
+                      className={`dropdown-grid-btn ${location.pathname === '/markup' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/markup')}
                     >
                       Markup
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'margin' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('margin')}
+                      className={`dropdown-grid-btn ${location.pathname === '/margin' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/margin')}
                     >
                       Margin
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'breakeven' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('breakeven')}
+                      className={`dropdown-grid-btn ${location.pathname === '/breakeven' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/breakeven')}
                     >
                       Breakeven
                     </button>
@@ -288,62 +288,62 @@ function Header() {
                   <h3 className="dropdown-category">Tools</h3>
                   <div className="dropdown-grid">
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'reference' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('reference')}
+                      className={`dropdown-grid-btn ${location.pathname === '/reference' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/reference')}
                     >
                       Conversion Charts
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'notepad' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('notepad')}
+                      className={`dropdown-grid-btn ${location.pathname === '/notepad' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/notepad')}
                     >
                       Notepad
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'stopwatch' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('stopwatch')}
+                      className={`dropdown-grid-btn ${location.pathname === '/stopwatch' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/stopwatch')}
                     >
                       Stopwatch
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'timer' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('timer')}
+                      className={`dropdown-grid-btn ${location.pathname === '/timer' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/timer')}
                     >
                       Timer
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'countdown' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('countdown')}
+                      className={`dropdown-grid-btn ${location.pathname === '/countdown' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/countdown')}
                     >
                       Countdown
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'worldclock' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('worldclock')}
+                      className={`dropdown-grid-btn ${location.pathname === '/worldclock' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/worldclock')}
                     >
                       World Clock
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'temperature' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('temperature')}
+                      className={`dropdown-grid-btn ${location.pathname === '/temperature' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/temperature')}
                     >
                       Temperature
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'password' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('password')}
+                      className={`dropdown-grid-btn ${location.pathname === '/password' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/password')}
                     >
                       Password
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'qrcode' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('qrcode')}
+                      className={`dropdown-grid-btn ${location.pathname === '/qrcode' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/qrcode')}
                     >
                       QR Code
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'colorpicker' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('colorpicker')}
+                      className={`dropdown-grid-btn ${location.pathname === '/colorpicker' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/colorpicker')}
                     >
                       Color Picker
                     </button>
@@ -353,31 +353,32 @@ function Header() {
                   <h3 className="dropdown-category">Info</h3>
                   <div className="dropdown-grid">
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'privacy' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('privacy')}
+                      className={`dropdown-grid-btn ${location.pathname === '/privacy' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/privacy')}
                     >
                       Privacy Policy
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'terms' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('terms')}
+                      className={`dropdown-grid-btn ${location.pathname === '/terms' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/terms')}
                     >
                       Terms of Service
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'contact' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('contact')}
+                      className={`dropdown-grid-btn ${location.pathname === '/contact' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/contact')}
                     >
                       Contact
                     </button>
                     <button 
-                      className={`dropdown-grid-btn ${currentView === 'dev' ? 'active' : ''}`}
-                      onClick={() => handleViewChange('dev')}
+                      className={`dropdown-grid-btn ${location.pathname === '/dev' ? 'active' : ''}`}
+                      onClick={() => handleViewChange('/dev')}
                     >
                       Developer Info
                     </button>
                   </div>
                 </div>
+              </div>
               </div>
             </li>
           </ul>
