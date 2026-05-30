@@ -49,6 +49,7 @@ import Contact from './components/Contact';
 import Dev from './components/Dev';
 import NotFound from './components/NotFound';
 import ErrorBoundary from './components/ErrorBoundary';
+import PWAInstallButton from './components/PWAInstallButton';
 import { Routes, Route } from 'react-router-dom';
 import { useEffect } from 'react';
 import { ToastContainer } from 'react-toastify';
@@ -115,6 +116,7 @@ function AppContent() {
       </main>
       <Footer />
       <ToastContainer position="bottom-right" autoClose={3000} />
+      <PWAInstallButton />
     </div>
   );
 }
