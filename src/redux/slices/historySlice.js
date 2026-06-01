@@ -9,6 +9,11 @@ const historySlice = createSlice({
   initialState,
   reducers: {
     addToHistory: (state, action) => {
+      // Ensure items is always an array
+      if (!Array.isArray(state.items)) {
+        state.items = [];
+      }
+      
       const newItem = {
         id: Date.now(),
         timestamp: new Date().toISOString(),
@@ -22,6 +27,10 @@ const historySlice = createSlice({
       }
     },
     removeFromHistory: (state, action) => {
+      // Ensure items is always an array
+      if (!Array.isArray(state.items)) {
+        state.items = [];
+      }
       state.items = state.items.filter(item => item.id !== action.payload);
     },
     clearHistory: (state) => {

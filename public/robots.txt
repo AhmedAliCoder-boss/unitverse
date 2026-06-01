@@ -1,0 +1,15 @@
+# Robots.txt for UnitVerse
+
+User-agent: *
+Allow: /
+
+# Disallow sensitive routes
+Disallow: /history
+Disallow: /favorites
+Disallow: /notepad
+
+# Sitemap
+Sitemap: https://unitverse.app/sitemap.xml
+
+# Crawl-delay (optional, to prevent overloading the server)
+Crawl-delay: 1

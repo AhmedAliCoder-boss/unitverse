@@ -26,6 +26,7 @@ export const unitCategories = {
       // Desi/Traditional Units
       gaz: { name: 'Gaz/Gaj', factor: 0.9144 },
       gaj: { name: 'Gaj', factor: 0.9144 },
+      guz: { name: 'Guz', factor: 0.9144 },
       hath: { name: 'Hath', factor: 0.508 },
       biswa: { name: 'Biswa', factor: 12.552 },
       karam: { name: 'Karam', factor: 1.8288 },

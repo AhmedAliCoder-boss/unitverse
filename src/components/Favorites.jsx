@@ -6,6 +6,9 @@ import { setAll } from '../redux/slices/conversionSlice';
 function Favorites() {
   const dispatch = useDispatch();
   const { items } = useSelector((state) => state.favorites);
+  
+  // Ensure items is always an array
+  const favoriteItems = Array.isArray(items) ? items : [];
 
   const handleRemove = (id) => {
     dispatch(removeFromFavorites(id));
@@ -32,7 +35,7 @@ function Favorites() {
             <h1 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
               Favorite Conversions
             </h1>
-            {items.length > 0 && (
+            {favoriteItems.length > 0 && (
               <button
                 onClick={handleClearAll}
                 className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-all font-medium shadow-md"
@@ -42,7 +45,7 @@ function Favorites() {
             )}
           </div>
 
-          {items.length === 0 ? (
+          {favoriteItems.length === 0 ? (
             <div className="text-center py-12">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -65,7 +68,7 @@ function Favorites() {
             </div>
           ) : (
             <div className="space-y-4">
-              {items.map((item) => {
+              {favoriteItems.map((item) => {
                 const categoryData = unitCategories[item.category];
                 const fromUnitName = categoryData.units[item.fromUnit].name;
                 const toUnitName = categoryData.units[item.toUnit].name;

@@ -1,7 +1,7 @@
 // UniRate API Service for currency exchange rates
 
 const API_BASE_URL = 'https://api.unirateapi.com/api';
-const API_KEY = import.meta.env.VITE_UNIRATE_API_KEY || 'b4aJr4LeGf4mgkIj8PbLtehxXWBDtu6u4hsUmHAx44xO7Q8YzCCEzZVUhy0P8hwj';
+const API_KEY = import.meta.env.VITE_UNIRATE_API_KEY;
 
 // Common currencies
 export const currencies = {

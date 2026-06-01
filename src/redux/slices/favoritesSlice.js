@@ -9,6 +9,11 @@ const favoritesSlice = createSlice({
   initialState,
   reducers: {
     addToFavorites: (state, action) => {
+      // Ensure items is always an array
+      if (!Array.isArray(state.items)) {
+        state.items = [];
+      }
+      
       const newItem = {
         id: Date.now(),
         timestamp: new Date().toISOString(),
@@ -26,6 +31,10 @@ const favoritesSlice = createSlice({
       }
     },
     removeFromFavorites: (state, action) => {
+      // Ensure items is always an array
+      if (!Array.isArray(state.items)) {
+        state.items = [];
+      }
       state.items = state.items.filter(item => item.id !== action.payload);
     },
     clearFavorites: (state) => {

@@ -277,6 +277,134 @@
     color: var(--primary-color);
 }
 
+/* Search Dropdown Styles */
+.search-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 320px;
+    max-height: 400px;
+    overflow-y: auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    z-index: 1001;
+    animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.search-dropdown-section {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.search-dropdown-section:last-child {
+    border-bottom: none;
+}
+
+.search-dropdown-header {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 0.5rem 0;
+    padding: 0 0.5rem;
+}
+
+.search-dropdown-item {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    background: none;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+
+.search-dropdown-item:hover {
+    background: var(--primary-light);
+}
+
+.search-dropdown-item-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.search-dropdown-item-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.search-dropdown-item-category,
+.search-dropdown-item-description {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* Conversion Result Styles */
+.conversion-result {
+    padding: 1rem;
+    background: var(--primary-light);
+    border-radius: 8px;
+    margin: 0.5rem;
+}
+
+.conversion-result-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.conversion-result-value {
+    color: var(--text-primary);
+}
+
+.conversion-result-equals {
+    color: var(--text-secondary);
+}
+
+.conversion-result-result {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.conversion-result-action {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.conversion-result-action:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
 .action-btn {
     position: relative;
     display: flex;

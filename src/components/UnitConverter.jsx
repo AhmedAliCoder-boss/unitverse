@@ -2,6 +2,7 @@ import { useEffect, useState, useRef, useMemo } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { unitCategories, convertUnit, formatResult } from '../utils/conversionUtils';
 import { convertCurrency } from '../services/unirateService';
+import { searchUnits } from '../utils/naturalLanguageSearch';
 import {
   setCategory,
   setValue,
@@ -31,6 +32,30 @@ const SearchableDropdown = ({
   const dropdownRef = useRef(null);
   const [highlightedIndex, setHighlightedIndex] = useState(-1);
 
+  // Enhanced search using searchUnits function for non-currency
+  const filteredOptions = useMemo(() => {
+    if (isCurrency) {
+      return Object.entries(options).filter(([, option]) => {
+        const searchLower = searchQuery.toLowerCase();
+        const nameMatch = option.name.toLowerCase().includes(searchLower);
+        const codeMatch = option.code && option.code.toLowerCase().includes(searchLower);
+        return nameMatch || codeMatch;
+      });
+    }
+    
+    if (!searchQuery || searchQuery.trim() === '') {
+      return Object.entries(options);
+    }
+    
+    // Simple search for regular units
+    const searchTerm = searchQuery.toLowerCase().trim();
+    return Object.entries(options).filter(([key, option]) => {
+      const nameMatch = option.name.toLowerCase().includes(searchTerm);
+      const keyMatch = key.toLowerCase().includes(searchTerm);
+      return nameMatch || keyMatch;
+    });
+  }, [options, searchQuery, isCurrency]);
+
   useEffect(() => {
     if (dropdownOpen && searchInputRef.current) {
       searchInputRef.current.focus();
@@ -57,13 +82,6 @@ const SearchableDropdown = ({
   useEffect(() => {
     const handleKeyDown = (event) => {
       if (!dropdownOpen) return;
-
-      const filteredOptions = Object.entries(options).filter(([, option]) => {
-        const searchLower = searchQuery.toLowerCase();
-        const nameMatch = option.name.toLowerCase().includes(searchLower);
-        const codeMatch = isCurrency && option.code && option.code.toLowerCase().includes(searchLower);
-        return nameMatch || codeMatch;
-      });
 
       switch (event.key) {
         case 'ArrowDown':
@@ -97,15 +115,7 @@ const SearchableDropdown = ({
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [dropdownOpen, searchQuery, options, highlightedIndex, onChange, setDropdownOpen, setSearchQuery, isCurrency]);
-
-
-  const filteredOptions = Object.entries(options).filter(([key, option]) => {
-    const searchLower = searchQuery.toLowerCase();
-    const nameMatch = option.name.toLowerCase().includes(searchLower);
-    const codeMatch = isCurrency && key.toLowerCase().includes(searchLower);
-    return nameMatch || codeMatch;
-  });
+  }, [dropdownOpen, filteredOptions, highlightedIndex, onChange, setDropdownOpen, setSearchQuery]);
 
   return (
     <div className="relative" ref={dropdownRef}>
@@ -135,11 +145,12 @@ const SearchableDropdown = ({
               <input
                 ref={searchInputRef}
                 type="text"
-                placeholder="Search..."
+                placeholder="Search units..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full px-3 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-600 text-white"
                 onClick={(e) => e.stopPropagation()}
+                autoFocus
               />
             </div>
             <div className="max-h-48 overflow-auto">
@@ -184,6 +195,10 @@ function UnitConverter() {
     (state) => state.conversion
   );
   const { items: favorites } = useSelector((state) => state.favorites);
+  
+  // Ensure favorites is always an array
+  const favoritesList = Array.isArray(favorites) ? favorites : [];
+  
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(() => null);
   const [categorySearch, setCategorySearch] = useState('');
@@ -270,7 +285,7 @@ function UnitConverter() {
   };
 
   // Check if current conversion is in favorites
-  const isFavorite = favorites.some(
+  const isFavorite = favoritesList.some(
     (item) =>
       item.category === category &&
       item.fromUnit === fromUnit &&
@@ -281,7 +296,7 @@ function UnitConverter() {
   const handleToggleFavorite = () => {
     if (isFavorite) {
       // Find the favorite item and remove it
-      const favoriteItem = favorites.find(
+      const favoriteItem = favoritesList.find(
         (item) =>
           item.category === category &&
           item.fromUnit === fromUnit &&

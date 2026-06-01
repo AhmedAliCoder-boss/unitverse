@@ -4,25 +4,22 @@ import historyReducer from './slices/historySlice';
 import favoritesReducer from './slices/favoritesSlice';
 import uiReducer from './slices/uiSlice';
 import themeReducer from './slices/themeSlice';
+import { getSecureItem, setSecureItem } from '../utils/storage';
 
-// Load state from localStorage
+// Load state from secure storage
 const loadState = () => {
   try {
-    const serializedState = localStorage.getItem('unitverseState');
-    if (serializedState === null) {
-      return undefined;
-    }
-    return JSON.parse(serializedState);
+    const state = getSecureItem('state');
+    return state || undefined;
   } catch {
     return undefined;
   }
 };
 
-// Save state to localStorage
+// Save state to secure storage
 const saveState = (state) => {
   try {
-    const serializedState = JSON.stringify(state);
-    localStorage.setItem('unitverseState', serializedState);
+    setSecureItem('state', state);
   } catch {
     // Ignore write errors
   }
@@ -41,7 +38,7 @@ const store = configureStore({
   preloadedState,
 });
 
-// Subscribe to store changes to save to localStorage
+// Subscribe to store changes to save to secure storage
 store.subscribe(() => {
   saveState({
     conversion: store.getState().conversion,

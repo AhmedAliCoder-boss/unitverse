@@ -8,6 +8,9 @@ function History() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { items } = useSelector((state) => state.history);
+  
+  // Ensure items is always an array
+  const historyItems = Array.isArray(items) ? items : [];
 
   const handleRemove = (id) => {
     dispatch(removeFromHistory(id));
@@ -30,7 +33,7 @@ function History() {
             <h1 className="text-2xl sm:text-3xl font-bold text-white">
               History
             </h1>
-            {items.length > 0 && (
+            {historyItems.length > 0 && (
               <button
                 onClick={handleClearAll}
                 className="px-2 py-1 text-xs bg-red-500 text-white rounded hover:bg-red-600"
@@ -40,13 +43,13 @@ function History() {
             )}
           </div>
 
-          {items.length === 0 ? (
+          {historyItems.length === 0 ? (
             <p className="text-gray-400 text-center py-4 text-sm">
               No history
             </p>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {items.map((item) => {
+              {historyItems.map((item) => {
                 const categoryData = unitCategories[item.category];
                 const fromUnitName = categoryData.units[item.fromUnit].name;
                 const toUnitName = categoryData.units[item.toUnit].name;
