@@ -81,7 +81,7 @@ function Home() {
 
   return (
     <div className="min-h-screen py-8 px-4">
-      <div className="max-w-6xl mt-20 sm:mt-32 mx-auto">
+      <div className="max-w-full md:max-w-6xl mt-20 sm:mt-32 mx-auto">
         <h1 className="text-4xl font-bold text-center mb-2 text-white">
           Online Calculators & Tools
         </h1>
@@ -95,12 +95,12 @@ function Home() {
               <h2 className="text-2xl font-bold mb-4 text-gray-200 border-b-2 border-blue-500 pb-2">
                 {section.category}
               </h2>
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+              <div className="grid grid-cols-3 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
                 {section.items.map((item, itemIndex) => (
                   <button
                     key={itemIndex}
                     onClick={() => navigate(`/${item.view}`)}
-                    className="h-24 p-3 bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 text-left border border-gray-700 hover:border-blue-400 group flex flex-col items-center justify-center"
+                    className="w-full h-24 p-3 bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 text-left border border-gray-700 hover:border-blue-400 group flex flex-col items-center justify-center"
                   >
                     <span className="text-3xl group-hover:scale-110 transition-transform mb-2">
                       {item.icon}

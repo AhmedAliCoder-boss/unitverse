@@ -80,10 +80,6 @@ svg {
     min-width: 0;
   }
 
-  [class*="grid-cols-"] {
-    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
-  }
-
   .grid {
     gap: 1rem !important;
   }

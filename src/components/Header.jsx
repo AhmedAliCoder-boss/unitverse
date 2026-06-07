@@ -227,13 +227,18 @@ function Header() {
         
         {/* Logo */}
         <div>
-          <div className="logo">
+          <button
+            type="button"
+            onClick={() => handleViewChange('/')}
+            className="logo text-left"
+            aria-label="Go to Home"
+          >
             <img src="/images/unitverse logo.png" alt="UnitVerse Logo" />
             <div className="logo-text">
               <span className="logo-title">UnitVerse</span>
               <span className="logo-tagline">Where units meet simplicity.</span>
             </div>
-          </div>
+          </button>
         </div>
 
         {/* Desktop Navigation */}
