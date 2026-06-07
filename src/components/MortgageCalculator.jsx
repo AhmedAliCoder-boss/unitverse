@@ -1,9 +1,12 @@
 import { useState } from 'react';
+import CurrencySelector from './CurrencySelector';
+import { formatCurrencyValue, getCurrencySymbol } from '../utils/currencyUtils';
 
 function MortgageCalculator() {
   const [principal, setPrincipal] = useState('');
   const [rate, setRate] = useState('');
   const [years, setYears] = useState('');
+  const [currency, setCurrency] = useState('USD');
   const [result, setResult] = useState(null);
 
   const calculate = () => {
@@ -43,9 +46,10 @@ function MortgageCalculator() {
           </h1>
 
           <div className="space-y-4 mb-6">
+            <CurrencySelector label="Currency" value={currency} onChange={setCurrency} />
             <div>
               <label className="block text-sm font-semibold text-gray-300 mb-2">
-                Loan Amount ($)
+                Loan Amount ({getCurrencySymbol(currency)})
               </label>
               <input
                 type="number"
@@ -103,16 +107,16 @@ function MortgageCalculator() {
                 Monthly Payment
               </label>
               <div className="text-4xl font-bold text-center bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-4">
-                ${result.monthlyPayment}
+                {formatCurrencyValue(result.monthlyPayment, currency)}
               </div>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
                   <span className="text-gray-400">Total Payment:</span>
-                  <span className="font-semibold text-white">${result.totalPayment}</span>
+                  <span className="font-semibold text-white">{formatCurrencyValue(result.totalPayment, currency)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-gray-400">Total Interest:</span>
-                  <span className="font-semibold text-white">${result.totalInterest}</span>
+                  <span className="font-semibold text-white">{formatCurrencyValue(result.totalInterest, currency)}</span>
                 </div>
               </div>
             </div>

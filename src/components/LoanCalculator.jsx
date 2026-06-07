@@ -1,9 +1,12 @@
 import { useState } from 'react';
+import CurrencySelector from './CurrencySelector';
+import { formatCurrencyValue, getCurrencySymbol } from '../utils/currencyUtils';
 
 function LoanCalculator() {
   const [principal, setPrincipal] = useState('');
   const [rate, setRate] = useState('');
   const [years, setYears] = useState('');
+  const [currency, setCurrency] = useState('USD');
   const [result, setResult] = useState(null);
 
   const calculate = () => {
@@ -32,9 +35,10 @@ function LoanCalculator() {
             Loan Calculator
           </h1>
           
+          <CurrencySelector label="Currency" value={currency} onChange={setCurrency} />
           <div className="mb-4">
             <label className="block text-sm font-medium text-gray-300 mb-2">
-              Loan Amount
+              Loan Amount ({getCurrencySymbol(currency)})
             </label>
             <input
               type="number"
@@ -84,9 +88,9 @@ function LoanCalculator() {
                 Results
               </h3>
               <div className="space-y-2 text-sm text-gray-300">
-                <p>Monthly Payment: <strong>${result.monthlyPayment}</strong></p>
-                <p>Total Payment: <strong>${result.totalPayment}</strong></p>
-                <p>Total Interest: <strong>${result.totalInterest}</strong></p>
+                <p>Monthly Payment: <strong>{formatCurrencyValue(result.monthlyPayment, currency)}</strong></p>
+                <p>Total Payment: <strong>{formatCurrencyValue(result.totalPayment, currency)}</strong></p>
+                <p>Total Interest: <strong>{formatCurrencyValue(result.totalInterest, currency)}</strong></p>
               </div>
             </div>
           )}

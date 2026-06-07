@@ -1,8 +1,11 @@
 import { useState } from 'react';
+import CurrencySelector from './CurrencySelector';
+import { formatCurrencyValue, getCurrencySymbol } from '../utils/currencyUtils';
 
 function MarkupCalculator() {
   const [cost, setCost] = useState('');
   const [markup, setMarkup] = useState('');
+  const [currency, setCurrency] = useState('USD');
   const [result, setResult] = useState(null);
 
   const calculate = () => {
@@ -28,9 +31,10 @@ function MarkupCalculator() {
             Markup Calculator
           </h1>
           
+          <CurrencySelector label="Currency" value={currency} onChange={setCurrency} />
           <div className="mb-4">
             <label className="block text-sm font-medium text-gray-300 mb-2">
-              Cost
+              Cost ({getCurrencySymbol(currency)})
             </label>
             <input
               type="number"
@@ -67,8 +71,8 @@ function MarkupCalculator() {
                 Results
               </h3>
               <div className="space-y-2 text-sm text-gray-300">
-                <p>Markup Amount: <strong>${result.markupAmount}</strong></p>
-                <p>Selling Price: <strong>${result.sellingPrice}</strong></p>
+                <p>Markup Amount: <strong>{formatCurrencyValue(result.markupAmount, currency)}</strong></p>
+                <p>Selling Price: <strong>{formatCurrencyValue(result.sellingPrice, currency)}</strong></p>
               </div>
             </div>
           )}

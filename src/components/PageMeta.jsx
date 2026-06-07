@@ -34,11 +34,13 @@ const PageMeta = () => {
     updateOrCreateMeta('property', 'og:description', meta.description);
     updateOrCreateMeta('property', 'og:type', 'website');
     updateOrCreateMeta('property', 'og:url', window.location.href);
+    updateOrCreateMeta('property', 'og:image', '/images/unitverse logo2.png');
 
     // Update Twitter Card tags
     updateOrCreateMeta('name', 'twitter:title', meta.title);
     updateOrCreateMeta('name', 'twitter:description', meta.description);
     updateOrCreateMeta('name', 'twitter:card', 'summary_large_image');
+    updateOrCreateMeta('name', 'twitter:image', '/images/unitverse logo2.png');
 
   }, [location.pathname]);
 

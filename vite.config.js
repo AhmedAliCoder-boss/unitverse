@@ -9,7 +9,9 @@ export default defineConfig({
     react(),
     tailwindcss(),
     VitePWA({
+      injectRegister: false,
       registerType: 'autoUpdate',
+      manifestFilename: 'manifest.json',
       includeAssets: ['unitverse logo.png', 'unitverse logo2.png'],
       manifest: {
         name: 'UnitVerse - Free Online Calculators & Tools',
@@ -25,45 +27,9 @@ export default defineConfig({
         icons: [
           {
             src: '/unitverse logo.png',
-            sizes: '72x72',
-            type: 'image/png',
-            purpose: 'any'
-          },
-          {
-            src: '/unitverse logo.png',
-            sizes: '96x96',
-            type: 'image/png',
-            purpose: 'any'
-          },
-          {
-            src: '/unitverse logo.png',
-            sizes: '128x128',
-            type: 'image/png',
-            purpose: 'any'
-          },
-          {
-            src: '/unitverse logo.png',
-            sizes: '144x144',
-            type: 'image/png',
-            purpose: 'any'
-          },
-          {
-            src: '/unitverse logo.png',
-            sizes: '152x152',
-            type: 'image/png',
-            purpose: 'any'
-          },
-          {
-            src: '/unitverse logo.png',
             sizes: '192x192',
             type: 'image/png',
             purpose: 'any maskable'
-          },
-          {
-            src: '/unitverse logo.png',
-            sizes: '384x384',
-            type: 'image/png',
-            purpose: 'any'
           },
           {
             src: '/unitverse logo.png',
@@ -82,7 +48,7 @@ export default defineConfig({
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,webp,json}'],
+        globPatterns: process.env.NODE_ENV === 'production' ? ['**/*.{js,css,html,ico,png,svg,woff,woff2,webp,json}'] : [],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
@@ -162,7 +128,7 @@ export default defineConfig({
         clientsClaim: true
       },
       devOptions: {
-        enabled: false
+        enabled: true
       }
     })
   ],

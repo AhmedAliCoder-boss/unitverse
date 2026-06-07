@@ -1,9 +1,12 @@
 import { useState } from 'react';
+import CurrencySelector from './CurrencySelector';
+import { formatCurrencyValue, getCurrencySymbol } from '../utils/currencyUtils';
 
 function BreakevenCalculator() {
   const [fixedCosts, setFixedCosts] = useState('');
   const [variableCost, setVariableCost] = useState('');
   const [price, setPrice] = useState('');
+  const [currency, setCurrency] = useState('USD');
   const [result, setResult] = useState(null);
 
   const calculate = () => {
@@ -30,9 +33,10 @@ function BreakevenCalculator() {
             Breakeven Calculator
           </h1>
           
+          <CurrencySelector label="Currency" value={currency} onChange={setCurrency} />
           <div className="mb-4">
             <label className="block text-sm font-medium text-gray-300 mb-2">
-              Fixed Costs
+              Fixed Costs ({getCurrencySymbol(currency)})
             </label>
             <input
               type="number"
@@ -83,7 +87,7 @@ function BreakevenCalculator() {
               </h3>
               <div className="space-y-2 text-sm text-gray-300">
                 <p>Breakeven Units: <strong>{result.units}</strong></p>
-                <p>Breakeven Revenue: <strong>${result.revenue}</strong></p>
+                <p>Breakeven Revenue: <strong>{formatCurrencyValue(result.revenue, currency)}</strong></p>
               </div>
             </div>
           )}

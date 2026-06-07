@@ -1,10 +1,13 @@
 import { useState } from 'react';
+import CurrencySelector from './CurrencySelector';
+import { formatCurrencyValue, getCurrencySymbol } from '../utils/currencyUtils';
 
 function CompoundInterestCalculator() {
   const [principal, setPrincipal] = useState('');
   const [rate, setRate] = useState('');
   const [time, setTime] = useState('');
   const [compound, setCompound] = useState('annually');
+  const [currency, setCurrency] = useState('USD');
   const [result, setResult] = useState(null);
 
   const calculate = () => {
@@ -72,10 +75,11 @@ function CompoundInterestCalculator() {
             </div>
           </div>
 
+          <CurrencySelector label="Currency" value={currency} onChange={setCurrency} />
           <div className="space-y-4 mb-6">
             <div>
               <label className="block text-sm font-semibold text-gray-300 mb-2">
-                Principal Amount ($)
+                Principal Amount ({getCurrencySymbol(currency)})
               </label>
               <input
                 type="number"
@@ -135,11 +139,11 @@ function CompoundInterestCalculator() {
               <div className="space-y-3">
                 <div className="flex justify-between">
                   <span className="text-gray-400">Total Amount:</span>
-                  <span className="font-semibold text-2xl text-white">${result.amount}</span>
+                  <span className="font-semibold text-2xl text-white">{formatCurrencyValue(result.amount, currency)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-gray-400">Interest Earned:</span>
-                  <span className="font-semibold text-green-400">${result.interest}</span>
+                  <span className="font-semibold text-green-400">{formatCurrencyValue(result.interest, currency)}</span>
                 </div>
               </div>
             </div>

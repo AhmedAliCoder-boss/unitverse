@@ -1,9 +1,12 @@
 import { useState } from 'react';
+import CurrencySelector from './CurrencySelector';
+import { formatCurrencyValue, getCurrencySymbol } from '../utils/currencyUtils';
 
 function InvestmentCalculator() {
   const [principal, setPrincipal] = useState('');
   const [rate, setRate] = useState('');
   const [years, setYears] = useState('');
+  const [currency, setCurrency] = useState('USD');
   const [result, setResult] = useState(null);
 
   const calculate = () => {
@@ -30,9 +33,10 @@ function InvestmentCalculator() {
             Investment Calculator
           </h1>
           
+          <CurrencySelector label="Currency" value={currency} onChange={setCurrency} />
           <div className="mb-4">
             <label className="block text-sm font-medium text-gray-300 mb-2">
-              Initial Investment
+              Initial Investment ({getCurrencySymbol(currency)})
             </label>
             <input
               type="number"
@@ -82,8 +86,8 @@ function InvestmentCalculator() {
                 Results
               </h3>
               <div className="space-y-2 text-sm text-gray-300">
-                <p>Future Value: <strong>${result.futureValue}</strong></p>
-                <p>Total Interest: <strong>${result.interest}</strong></p>
+                <p>Future Value: <strong>{formatCurrencyValue(result.futureValue, currency)}</strong></p>
+                <p>Total Interest: <strong>{formatCurrencyValue(result.interest, currency)}</strong></p>
               </div>
             </div>
           )}

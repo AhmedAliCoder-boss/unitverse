@@ -1,9 +1,12 @@
 import { useState } from 'react';
+import CurrencySelector from './CurrencySelector';
+import { formatCurrencyValue, getCurrencySymbol } from '../utils/currencyUtils';
 
 function FuelCalculator() {
   const [distance, setDistance] = useState('');
   const [fuel, setFuel] = useState('');
   const [price, setPrice] = useState('');
+  const [currency, setCurrency] = useState('USD');
   const [result, setResult] = useState(null);
 
   const calculate = () => {
@@ -58,9 +61,10 @@ function FuelCalculator() {
             />
           </div>
           
+          <CurrencySelector label="Currency" value={currency} onChange={setCurrency} />
           <div className="mb-4">
             <label className="block text-sm font-medium text-gray-300 mb-2">
-              Fuel Price (total cost)
+              Fuel Price (total cost {getCurrencySymbol(currency)})
             </label>
             <input
               type="number"
@@ -85,8 +89,8 @@ function FuelCalculator() {
               </h3>
               <div className="space-y-2 text-sm text-gray-300">
                 <p>Fuel Consumption: <strong>{result.consumption}</strong> L/100km</p>
-                <p>Cost per km: <strong>${result.costPerKm}</strong></p>
-                <p>Cost per 100km: <strong>${result.costPer100Km}</strong></p>
+                <p>Cost per km: <strong>{formatCurrencyValue(result.costPerKm, currency)}</strong></p>
+                <p>Cost per 100km: <strong>{formatCurrencyValue(result.costPer100Km, currency)}</strong></p>
               </div>
             </div>
           )}

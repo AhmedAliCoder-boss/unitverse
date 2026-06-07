@@ -18,6 +18,8 @@ function Header() {
   const [moreDropdownOpen, setMoreDropdownOpen] = useState(false);
   const [searchResults, setSearchResults] = useState([]);
   const [showSearchDropdown, setShowSearchDropdown] = useState(false);
+  const [displayCategories, setDisplayCategories] = useState(1);
+  const [displayUnits, setDisplayUnits] = useState(1);
   const dropdownRef = useRef(null);
   const searchDropdownRef = useRef(null);
 
@@ -52,6 +54,29 @@ function Header() {
       document.removeEventListener('mousedown', handleSearchDropdownClickOutside);
     };
   }, [showSearchDropdown]);
+
+  useEffect(() => {
+    const categoriesTarget = 42;
+    const unitsTarget = 500;
+    const duration = 1200;
+    const startTime = performance.now();
+
+    const animate = (currentTime) => {
+      const progress = Math.min((currentTime - startTime) / duration, 1);
+      setDisplayCategories(Math.max(1, Math.floor(progress * categoriesTarget)));
+      setDisplayUnits(Math.max(1, Math.floor(progress * unitsTarget)));
+
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        setDisplayCategories(categoriesTarget);
+        setDisplayUnits(unitsTarget);
+      }
+    };
+
+    const animationId = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(animationId);
+  }, []);
 
   const handleViewChange = (path) => {
     navigate(path);
@@ -203,7 +228,7 @@ function Header() {
         {/* Logo */}
         <div>
           <div className="logo">
-            <img src="/unitverse logo.png" alt="UnitVerse Logo" />
+            <img src="/images/unitverse logo.png" alt="UnitVerse Logo" />
             <div className="logo-text">
               <span className="logo-title">UnitVerse</span>
               <span className="logo-tagline">Where units meet simplicity.</span>
@@ -753,11 +778,19 @@ function Header() {
             </button>
           </div>
 
-          <div className="info-badge info-badge-blue" role="status" aria-label="42+ calculator categories available">
-            42+ Categories
+          <div
+            className="info-badge info-badge-blue"
+            role="status"
+            aria-label={`${displayCategories}+ calculator categories available`}
+          >
+            {displayCategories} + Categories
           </div>
-          <div className="info-badge info-badge-purple" role="status" aria-label="500+ unit conversions available">
-            500+ Units
+          <div
+            className="info-badge info-badge-purple"
+            role="status"
+            aria-label={`${displayUnits}+ unit conversions available`}
+          >
+            {displayUnits} + Units
           </div>
         </div>
 

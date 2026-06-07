@@ -30,7 +30,7 @@ function Contact() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto py-8 px-4">
+    <div className="max-w-4xl mx-auto mt-24 py-8 px-4">
       <h1 className="text-4xl font-bold text-white mb-6">Contact Us</h1>
       
       <div className="bg-gray-800 rounded-lg p-6 mb-6 border border-gray-700">

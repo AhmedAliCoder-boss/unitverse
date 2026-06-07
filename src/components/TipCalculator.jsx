@@ -1,9 +1,12 @@
 import { useState } from 'react';
+import CurrencySelector from './CurrencySelector';
+import { formatCurrencyValue, getCurrencySymbol } from '../utils/currencyUtils';
 
 function TipCalculator() {
   const [bill, setBill] = useState('');
   const [tip, setTip] = useState('15');
   const [split, setSplit] = useState('1');
+  const [currency, setCurrency] = useState('USD');
   const [result, setResult] = useState(null);
 
   const calculate = () => {
@@ -32,9 +35,10 @@ function TipCalculator() {
             Tip Calculator
           </h1>
           
+          <CurrencySelector label="Currency" value={currency} onChange={setCurrency} />
           <div className="mb-4">
             <label className="block text-sm font-medium text-gray-300 mb-2">
-              Bill Amount
+              Bill Amount ({getCurrencySymbol(currency)})
             </label>
             <input
               type="number"
@@ -84,9 +88,9 @@ function TipCalculator() {
                 Results
               </h3>
               <div className="space-y-2 text-sm text-gray-300">
-                <p>Tip Amount: <strong>${result.tipAmount}</strong></p>
-                <p>Total: <strong>${result.total}</strong></p>
-                <p>Per Person: <strong>${result.perPerson}</strong></p>
+                <p>Tip Amount: <strong>{formatCurrencyValue(result.tipAmount, currency)}</strong></p>
+                <p>Total: <strong>{formatCurrencyValue(result.total, currency)}</strong></p>
+                <p>Per Person: <strong>{formatCurrencyValue(result.perPerson, currency)}</strong></p>
               </div>
             </div>
           )}

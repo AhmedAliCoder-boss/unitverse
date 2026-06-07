@@ -313,9 +313,9 @@ export const routeConfig = [
   {
     path: '/dev',
     component: lazy(() => import('../components/Dev')),
-    title: 'Developer Information - UnitVerse',
-    description: 'UnitVerse developer information. Learn about the technology and team behind UnitVerse.',
-    keywords: 'developer info, about us, technology stack'
+    title: 'Support the Developer - UnitVerse',
+    description: 'Support the creator of UnitVerse with donations, developer information, and future roadmap details.',
+    keywords: 'developer support, donate, developer info, unitverse'
   },
   {
     path: '*',
