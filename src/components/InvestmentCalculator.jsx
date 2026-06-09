@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import CurrencySelector from './CurrencySelector';
+import ResultDetails from './ResultDetails';
 import { formatCurrencyValue, getCurrencySymbol } from '../utils/currencyUtils';
 
 function InvestmentCalculator() {
@@ -8,6 +9,9 @@ function InvestmentCalculator() {
   const [years, setYears] = useState('');
   const [currency, setCurrency] = useState('USD');
   const [result, setResult] = useState(null);
+
+  const formula = 'Future Value = P × (1 + r)^t; Interest = Future Value - P';
+  const steps = 'Convert percentage rate to decimal, add 1, raise to the power of years, then multiply by principal.';
 
   const calculate = () => {
     const p = parseFloat(principal);
@@ -89,6 +93,7 @@ function InvestmentCalculator() {
                 <p>Future Value: <strong>{formatCurrencyValue(result.futureValue, currency)}</strong></p>
                 <p>Total Interest: <strong>{formatCurrencyValue(result.interest, currency)}</strong></p>
               </div>
+              <ResultDetails formula={formula} steps={steps} />
             </div>
           )}
         </div>

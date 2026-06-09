@@ -1,10 +1,23 @@
 import { useState } from 'react';
+import ResultDetails from './ResultDetails';
 
 function PercentageCalculator() {
   const [mode, setMode] = useState('whatIs'); // whatIs, whatPercent, increaseDecrease
   const [value1, setValue1] = useState('');
   const [value2, setValue2] = useState('');
   const [result, setResult] = useState('');
+
+  const formula = mode === 'whatIs'
+    ? 'Result = X × Y / 100'
+    : mode === 'whatPercent'
+      ? 'Result = X / Y × 100%'
+      : 'Increased = X × (1 + Y / 100), Decreased = X × (1 - Y / 100)';
+
+  const steps = mode === 'whatIs'
+    ? 'Multiply the percentage by the number and divide by 100.'
+    : mode === 'whatPercent'
+      ? 'Divide the first number by the second, then convert to a percentage.'
+      : 'Apply the rate increase or decrease to the original value.';
 
   const calculate = () => {
     const v1 = parseFloat(value1);
@@ -202,6 +215,7 @@ function PercentageCalculator() {
               <div className="text-3xl font-bold text-center bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
                 {result}
               </div>
+              <ResultDetails formula={formula} steps={steps} />
             </div>
           )}
         </div>

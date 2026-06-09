@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import CurrencySelector from './CurrencySelector';
+import ResultDetails from './ResultDetails';
 import { formatCurrencyValue, getCurrencySymbol } from '../utils/currencyUtils';
 
 function MarkupCalculator() {
@@ -7,6 +8,9 @@ function MarkupCalculator() {
   const [markup, setMarkup] = useState('');
   const [currency, setCurrency] = useState('USD');
   const [result, setResult] = useState(null);
+
+  const formula = 'Markup Amount = Cost × Markup% / 100; Selling Price = Cost + Markup Amount';
+  const steps = 'Multiply the cost by the markup percentage and divide by 100, then add that markup amount back to the cost.';
 
   const calculate = () => {
     const c = parseFloat(cost);
@@ -74,6 +78,7 @@ function MarkupCalculator() {
                 <p>Markup Amount: <strong>{formatCurrencyValue(result.markupAmount, currency)}</strong></p>
                 <p>Selling Price: <strong>{formatCurrencyValue(result.sellingPrice, currency)}</strong></p>
               </div>
+              <ResultDetails formula={formula} steps={steps} />
             </div>
           )}
         </div>

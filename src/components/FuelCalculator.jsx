@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import CurrencySelector from './CurrencySelector';
+import ResultDetails from './ResultDetails';
 import { formatCurrencyValue, getCurrencySymbol } from '../utils/currencyUtils';
 
 function FuelCalculator() {
@@ -8,6 +9,9 @@ function FuelCalculator() {
   const [price, setPrice] = useState('');
   const [currency, setCurrency] = useState('USD');
   const [result, setResult] = useState(null);
+
+  const formula = 'Fuel Consumption = Fuel / Distance × 100; Cost per km = Total Cost / Distance; Cost per 100km = Cost per km × 100';
+  const steps = 'Divide fuel used by distance and multiply by 100 for consumption. Divide total fuel cost by distance to get cost per km, then multiply by 100 for cost per 100 km.';
 
   const calculate = () => {
     const d = parseFloat(distance);
@@ -92,6 +96,7 @@ function FuelCalculator() {
                 <p>Cost per km: <strong>{formatCurrencyValue(result.costPerKm, currency)}</strong></p>
                 <p>Cost per 100km: <strong>{formatCurrencyValue(result.costPer100Km, currency)}</strong></p>
               </div>
+              <ResultDetails formula={formula} steps={steps} />
             </div>
           )}
         </div>

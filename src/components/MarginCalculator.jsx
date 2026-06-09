@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import CurrencySelector from './CurrencySelector';
+import ResultDetails from './ResultDetails';
 import { formatCurrencyValue, getCurrencySymbol } from '../utils/currencyUtils';
 
 function MarginCalculator() {
@@ -7,6 +8,9 @@ function MarginCalculator() {
   const [revenue, setRevenue] = useState('');
   const [currency, setCurrency] = useState('USD');
   const [result, setResult] = useState(null);
+
+  const formula = 'Margin % = (Revenue - Cost) / Revenue × 100';
+  const steps = 'Subtract cost from revenue to get profit, divide by revenue, and multiply by 100 to convert to a percentage.';
 
   const calculate = () => {
     const c = parseFloat(cost);
@@ -74,6 +78,7 @@ function MarginCalculator() {
                 <p>Profit: <strong>{formatCurrencyValue(result.profit, currency)}</strong></p>
                 <p>Margin: <strong>{result.margin}%</strong></p>
               </div>
+              <ResultDetails formula={formula} steps={steps} />
             </div>
           )}
         </div>

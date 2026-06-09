@@ -1,8 +1,12 @@
 import { useState } from 'react';
+import ResultDetails from './ResultDetails';
 
 function AverageCalculator() {
   const [numbers, setNumbers] = useState('');
   const [result, setResult] = useState(null);
+
+  const formula = 'Average = (sum of values) / count of values';
+  const steps = 'Add all the numbers together and divide by how many values you entered.';
 
   const calculate = () => {
     const numArray = numbers
@@ -97,6 +101,7 @@ function AverageCalculator() {
                   <span className="font-semibold text-white">{result.max}</span>
                 </div>
               </div>
+              <ResultDetails formula={formula} steps={steps} />
             </div>
           )}
         </div>

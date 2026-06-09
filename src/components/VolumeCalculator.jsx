@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import ResultDetails from './ResultDetails';
 
 function VolumeCalculator() {
   const [shape, setShape] = useState('cube');
@@ -8,6 +9,9 @@ function VolumeCalculator() {
   const [radius, setRadius] = useState('');
   const [side, setSide] = useState('');
   const [result, setResult] = useState(null);
+
+  const formula = 'Cube: side³; Rectangular prism: length × width × height; Sphere: 4/3 × π × radius³; Cylinder: π × radius² × height';
+  const steps = 'Select the shape and apply the corresponding volume formula using the provided dimensions.';
 
   const calculate = () => {
     let volume = 0;
@@ -164,6 +168,7 @@ function VolumeCalculator() {
               <p className="text-sm text-gray-300">
                 Volume: <strong>{result}</strong> cubic units
               </p>
+              <ResultDetails formula={formula} steps={steps} />
             </div>
           )}
         </div>

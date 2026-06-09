@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import CurrencySelector from './CurrencySelector';
+import ResultDetails from './ResultDetails';
 import { formatCurrencyValue, getCurrencySymbol } from '../utils/currencyUtils';
 
 function TipCalculator() {
@@ -8,6 +9,9 @@ function TipCalculator() {
   const [split, setSplit] = useState('1');
   const [currency, setCurrency] = useState('USD');
   const [result, setResult] = useState(null);
+
+  const formula = 'Tip Amount = Bill × Tip% / 100; Total = Bill + Tip Amount; Per Person = Total / Split';
+  const steps = 'Multiply bill by tip percentage and divide by 100. Add tip to bill for total, then divide by number of people.';
 
   const calculate = () => {
     const b = parseFloat(bill);
@@ -92,6 +96,7 @@ function TipCalculator() {
                 <p>Total: <strong>{formatCurrencyValue(result.total, currency)}</strong></p>
                 <p>Per Person: <strong>{formatCurrencyValue(result.perPerson, currency)}</strong></p>
               </div>
+              <ResultDetails formula={formula} steps={steps} />
             </div>
           )}
         </div>

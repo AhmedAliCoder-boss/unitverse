@@ -1,9 +1,13 @@
 import { useState } from 'react';
+import ResultDetails from './ResultDetails';
 
 function TemperatureConverter() {
   const [value, setValue] = useState('');
   const [fromUnit, setFromUnit] = useState('celsius');
   const [result, setResult] = useState(null);
+
+  const formula = 'Convert between °C, °F, and K using temperature conversion formulas.';
+  const steps = 'Convert the input to Celsius first, then apply the formulas for the other units.';
 
   const convert = () => {
     const v = parseFloat(value);
@@ -82,6 +86,7 @@ function TemperatureConverter() {
                 <p><strong>{result.fahrenheit}</strong> °F</p>
                 <p><strong>{result.kelvin}</strong> K</p>
               </div>
+              <ResultDetails formula={formula} steps={steps} />
             </div>
           )}
         </div>

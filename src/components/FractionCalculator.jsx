@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import ResultDetails from './ResultDetails';
 
 function FractionCalculator() {
   const [num1, setNum1] = useState('');
@@ -7,6 +8,9 @@ function FractionCalculator() {
   const [den2, setDen2] = useState('');
   const [operation, setOperation] = useState('add');
   const [result, setResult] = useState(null);
+
+  const formula = 'Add/Subtract: (a/b) ± (c/d) = (ad ± bc) / bd; Multiply: (a/b) × (c/d) = ac / bd; Divide: (a/b) ÷ (c/d) = (a × d) / (b × c)';
+  const steps = 'Use the selected operation to combine numerators and denominators, then simplify the resulting fraction.';
 
   const gcd = (a, b) => {
     a = Math.abs(a);
@@ -193,6 +197,7 @@ function FractionCalculator() {
                   <div className="text-center text-gray-400">
                     Decimal: {result.decimal}
                   </div>
+                  <ResultDetails formula={formula} steps={steps} />
                 </>
               )}
             </div>

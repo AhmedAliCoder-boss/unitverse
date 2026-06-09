@@ -1,10 +1,14 @@
 import { useState } from 'react';
+import ResultDetails from './ResultDetails';
 
 function AgeCalculator() {
   const [birthDate, setBirthDate] = useState('');
   const [endDate, setEndDate] = useState('');
   const [targetAge, setTargetAge] = useState('');
   const [result, setResult] = useState(null);
+
+  const formula = 'Age = current date - birth date';
+  const steps = 'Convert both dates to milliseconds, subtract the birth date from the current/end date, then convert back into years, months, and days.';
 
   const getZodiacSign = (month, day) => {
     const zodiacSigns = [
@@ -198,6 +202,7 @@ function AgeCalculator() {
                   <p>Or <strong>{result.totalMilliseconds.toLocaleString()}</strong> milliseconds</p>
                 </div>
               </div>
+              <ResultDetails formula={formula} steps={steps} />
 
               <div className="p-4 bg-blue-900 rounded-lg">
                 <h3 className="text-lg font-semibold text-white mb-3">

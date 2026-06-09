@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import CurrencySelector from './CurrencySelector';
+import ResultDetails from './ResultDetails';
 import { formatCurrencyValue, getCurrencySymbol } from '../utils/currencyUtils';
 
 function SavingsCalculator() {
@@ -8,6 +9,9 @@ function SavingsCalculator() {
   const [years, setYears] = useState('');
   const [currency, setCurrency] = useState('USD');
   const [result, setResult] = useState(null);
+
+  const formula = 'Future Value = P × ((1 + r)^n - 1) / r';
+  const steps = 'Convert annual rate to monthly decimal, multiply the compounding factor, subtract 1, divide by the monthly rate, then multiply by the monthly contribution.';
 
   const calculate = () => {
     const p = parseFloat(monthly);
@@ -92,6 +96,7 @@ function SavingsCalculator() {
                 <p>Total Contributed: <strong>{formatCurrencyValue(result.totalContributed, currency)}</strong></p>
                 <p>Total Interest: <strong>{formatCurrencyValue(result.interest, currency)}</strong></p>
               </div>
+              <ResultDetails formula={formula} steps={steps} />
             </div>
           )}
         </div>

@@ -9,7 +9,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     VitePWA({
-      injectRegister: false,
+      injectRegister: 'auto',
       registerType: 'autoUpdate',
       manifestFilename: 'manifest.json',
       includeAssets: ['unitverse logo.png', 'unitverse logo2.png'],

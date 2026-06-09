@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import ResultDetails from './ResultDetails';
 
 function TimeCalculator() {
   const [activeTab, setActiveTab] = useState('basic');
@@ -12,6 +13,19 @@ function TimeCalculator() {
   const [seconds2, setSeconds2] = useState('');
   const [operation, setOperation] = useState('add');
   const [basicResult, setBasicResult] = useState(null);
+
+  const basicFormula = 'Add/Subtract times by converting HH:MM:SS values to total seconds and then converting the result back.';
+  const basicSteps = 'Convert each time into seconds, add or subtract them, then split the total seconds into hours, minutes, and seconds.';
+  const sumFormula = 'Sum time entries by converting each HH:MM:SS value into seconds, adding them, then converting back to HH:MM:SS.';
+  const sumSteps = 'Convert each time entry to seconds, sum all seconds, and then convert the final total into hours, minutes, and seconds.';
+  const differenceFormula = 'Time Difference = |Date2 - Date1|; convert milliseconds into days, hours, minutes, and seconds.';
+  const differenceSteps = 'Subtract the two date-times, take the absolute difference, and convert milliseconds into larger time units.';
+  const convertFormula = 'Time conversion uses milliseconds as the base: convert from the original unit to milliseconds, then to the target unit.';
+  const convertSteps = 'Convert the input into milliseconds, then divide by the target unit multiplier to get the equivalent value.';
+  const timezoneFormula = 'Time zone conversion reformats a date-time value using the selected target time zone.';
+  const timezoneSteps = 'Parse the input date-time and use Intl.DateTimeFormat with the target zone to display the converted time.';
+  const workFormula = 'Work Hours = End Time - Start Time - Break Time.';
+  const workSteps = 'Compute the difference between start and end times, adjust for overnight shifts, subtract break duration, and express the result in hours and minutes.';
 
   // Time Difference Calculator
   const [dateTime1, setDateTime1] = useState('');
@@ -340,6 +354,7 @@ function TimeCalculator() {
                     <p>{basicResult.isNegative && '-'}{String(basicResult.hours).padStart(2, '0')}:{String(basicResult.minutes).padStart(2, '0')}:{String(basicResult.seconds).padStart(2, '0')}</p>
                     <p>Total: <strong>{basicResult.totalSeconds.toLocaleString()}</strong> seconds</p>
                   </div>
+                  <ResultDetails formula={basicFormula} steps={basicSteps} />
                 </div>
               )}
             </div>
@@ -414,6 +429,7 @@ function TimeCalculator() {
                     <p>Or <strong>{sumResult.totalMinutes.toLocaleString()}</strong> minutes</p>
                     <p>Or <strong>{sumResult.totalSeconds.toLocaleString()}</strong> seconds</p>
                   </div>
+                  <ResultDetails formula={sumFormula} steps={sumSteps} />
                 </div>
               )}
             </div>
@@ -466,6 +482,7 @@ function TimeCalculator() {
                     <p>Or <strong>{diffResult.totalSeconds.toLocaleString()}</strong> seconds</p>
                     <p>Or <strong>{diffResult.totalMilliseconds.toLocaleString()}</strong> milliseconds</p>
                   </div>
+                  <ResultDetails formula={differenceFormula} steps={differenceSteps} />
                 </div>
               )}
             </div>
@@ -538,6 +555,7 @@ function TimeCalculator() {
                   <div className="text-sm text-gray-300">
                     <p><strong>{convertResult.from}</strong> {convertResult.fromUnit} = <strong>{convertResult.to.toLocaleString()}</strong> {convertResult.toUnit}</p>
                   </div>
+                  <ResultDetails formula={convertFormula} steps={convertSteps} />
                 </div>
               )}
             </div>
@@ -604,6 +622,7 @@ function TimeCalculator() {
                     <p>Original ({timezoneResult.fromZone}): <strong>{timezoneResult.original}</strong></p>
                     <p>Converted ({timezoneResult.toZone}): <strong>{timezoneResult.converted}</strong></p>
                   </div>
+                  <ResultDetails formula={timezoneFormula} steps={timezoneSteps} />
                 </div>
               )}
             </div>
@@ -665,6 +684,7 @@ function TimeCalculator() {
                     <p><strong>{workResult.hours}</strong> hours, <strong>{workResult.minutes}</strong> minutes</p>
                     <p>Break time: <strong>{workResult.breakTime}</strong> minutes</p>
                   </div>
+                  <ResultDetails formula={workFormula} steps={workSteps} />
                 </div>
               )}
             </div>

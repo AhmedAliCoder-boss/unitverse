@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import ResultDetails from './ResultDetails';
 
 function BMICalculator() {
   const [weight, setWeight] = useState('');
@@ -6,6 +7,14 @@ function BMICalculator() {
   const [unit, setUnit] = useState('metric'); // metric or imperial
   const [result, setResult] = useState(null);
   const [category, setCategory] = useState('');
+
+  const formula = unit === 'metric'
+    ? 'BMI = weight (kg) / height (m)²'
+    : 'BMI = 703 × weight (lbs) / height (in)²';
+
+  const steps = unit === 'metric'
+    ? 'Convert height to meters by dividing centimeters by 100, then divide weight by height squared.'
+    : 'Multiply weight by 703 and divide by height in inches squared.';
 
   const calculateBMI = () => {
     const w = parseFloat(weight);
@@ -142,6 +151,7 @@ function BMICalculator() {
                   {category}
                 </span>
               </div>
+              <ResultDetails formula={formula} steps={steps} />
             </div>
           )}
 

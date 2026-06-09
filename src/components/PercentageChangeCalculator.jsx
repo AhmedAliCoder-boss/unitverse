@@ -1,9 +1,13 @@
 import { useState } from 'react';
+import ResultDetails from './ResultDetails';
 
 function PercentageChangeCalculator() {
   const [original, setOriginal] = useState('');
   const [newValue, setNewValue] = useState('');
   const [result, setResult] = useState(null);
+
+  const formula = 'Percentage Change % = ((New Value - Original Value) / Original Value) × 100';
+  const steps = 'Subtract the original value from the new value, divide by the original value, then multiply by 100.';
 
   const calculate = () => {
     const o = parseFloat(original);
@@ -73,6 +77,7 @@ function PercentageChangeCalculator() {
                 </p>
                 <p>Absolute Change: <strong>{result.absoluteChange}</strong></p>
               </div>
+              <ResultDetails formula={formula} steps={steps} />
             </div>
           )}
         </div>

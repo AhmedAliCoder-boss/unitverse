@@ -1,10 +1,14 @@
 import { useState } from 'react';
+import ResultDetails from './ResultDetails';
 
 function RatioCalculator() {
   const [a, setA] = useState('');
   const [b, setB] = useState('');
   const [c, setC] = useState('');
   const [result, setResult] = useState(null);
+
+  const formula = 'D = (B × C) / A';
+  const steps = 'When A : B = C : D, multiply B by C and divide by A to find the missing value D.';
 
   const calculate = () => {
     const valA = parseFloat(a);
@@ -87,6 +91,7 @@ function RatioCalculator() {
               <p className="text-xs text-gray-400 mt-2">
                 {a} : {b} = {c} : {result}
               </p>
+              <ResultDetails formula={formula} steps={steps} />
             </div>
           )}
         </div>

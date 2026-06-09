@@ -1,8 +1,11 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
+const FORM_ENDPOINT = 'https://formspree.io/f/xzdqgwov';
+
 function Contact() {
   const navigate = useNavigate();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const navigateTo = (view) => {
     navigate(`/${view}`);
@@ -14,12 +17,33 @@ function Contact() {
     message: ''
   });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // In a real application, you would send this data to a server
-    console.log('Form submitted:', formData);
-    alert('Thank you for your message! We will get back to you soon.');
-    setFormData({ name: '', email: '', subject: '', message: '' });
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Form submission failed.');
+      }
+
+      alert('Thank you for your message! We will get back to you soon.');
+      setFormData({ name: '', email: '', subject: '', message: '' });
+    } catch (error) {
+      console.error('Form submission error:', error);
+      alert('Sorry, there was a problem sending your message. Please try again later.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e) => {
@@ -38,7 +62,8 @@ function Contact() {
           Have questions, suggestions, or feedback? We'd love to hear from you. Fill out the form below and we'll get back to you as soon as possible.
         </p>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form action={FORM_ENDPOINT} method="POST" onSubmit={handleSubmit} className="space-y-6">
+          <input type="hidden" name="_subject" value="New UnitVerse Contact Form Submission" />
           <div>
             <label htmlFor="name" className="block text-white mb-2">Name</label>
             <input
@@ -97,9 +122,10 @@ function Contact() {
 
           <button
             type="submit"
-            className="w-full px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors duration-200"
+            disabled={isSubmitting}
+            className={`w-full px-6 py-3 text-white font-semibold rounded-lg transition-colors duration-200 ${isSubmitting ? 'bg-gray-500 cursor-not-allowed' : 'bg-blue-600 hover:bg-blue-700'}`}
           >
-            Send Message
+            {isSubmitting ? 'Sending...' : 'Send Message'}
           </button>
         </form>
       </div>

@@ -1,9 +1,13 @@
 import { useState } from 'react';
+import ResultDetails from './ResultDetails';
 
 function DateCalculator() {
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
   const [result, setResult] = useState(null);
+
+  const formula = 'Difference = |End Date - Start Date| / milliseconds per day';
+  const steps = 'Convert both dates to milliseconds, subtract, take the absolute value, and divide by the number of milliseconds in a day.';
 
   const calculateDays = () => {
     if (!startDate || !endDate) return;
@@ -75,6 +79,7 @@ function DateCalculator() {
                 <p>Or <strong>{result.months}</strong> months</p>
                 <p>Or <strong>{result.years}</strong> years</p>
               </div>
+              <ResultDetails formula={formula} steps={steps} />
             </div>
           )}
         </div>

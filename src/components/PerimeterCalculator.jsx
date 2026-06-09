@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import ResultDetails from './ResultDetails';
 
 function PerimeterCalculator() {
   const [shape, setShape] = useState('rectangle');
@@ -7,6 +8,9 @@ function PerimeterCalculator() {
   const [side, setSide] = useState('');
   const [radius, setRadius] = useState('');
   const [result, setResult] = useState(null);
+
+  const formula = 'Perimeter = 2 × (length + width) for rectangle, 4 × side for square, or 2 × π × radius for circle';
+  const steps = 'Select the shape and apply the matching perimeter formula using the provided measurements.';
 
   const calculate = () => {
     let perimeter = 0;
@@ -123,6 +127,7 @@ function PerimeterCalculator() {
               <p className="text-sm text-gray-300">
                 Perimeter: <strong>{result}</strong> units
               </p>
+              <ResultDetails formula={formula} steps={steps} />
             </div>
           )}
         </div>

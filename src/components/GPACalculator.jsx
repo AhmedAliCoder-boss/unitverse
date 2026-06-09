@@ -1,10 +1,14 @@
 import { useState } from 'react';
+import ResultDetails from './ResultDetails';
 
 function GPACalculator() {
   const [courses, setCourses] = useState([
     { id: 1, name: '', credits: '', grade: '', semester: 'Semester 1', type: 'Regular' }
   ]);
   const [result, setResult] = useState(null);
+
+  const formula = 'GPA = Σ(grade points × credits) / Σ(credits)';
+  const steps = 'Convert grades to grade points using the selected scale, multiply by course credits, sum the results, and divide by the total credits.';
   const [targetGPA, setTargetGPA] = useState('');
   const [gradeScale, setGradeScale] = useState('4.0');
   const [showTarget, setShowTarget] = useState(false);
@@ -301,6 +305,7 @@ function GPACalculator() {
                   <div className="text-gray-400">
                     {result.totalCourses} courses • {result.totalCredits} credits
                   </div>
+                  <ResultDetails formula={formula} steps={steps} />
                 </div>
               </div>
 

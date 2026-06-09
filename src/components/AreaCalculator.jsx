@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import ResultDetails from './ResultDetails';
 
 function AreaCalculator() {
   const [shape, setShape] = useState('rectangle');
@@ -9,6 +10,9 @@ function AreaCalculator() {
   const [base, setBase] = useState('');
   const [height, setHeight] = useState('');
   const [result, setResult] = useState(null);
+
+  const formula = 'Area = length × width (rectangle) or π × radius² (circle) or side² (square) or 0.5 × base × height (triangle)';
+  const steps = 'Choose the formula for the selected shape, then plug in the measured values to calculate the area.';
 
   const calculate = () => {
     let area = 0;
@@ -158,6 +162,7 @@ function AreaCalculator() {
               <p className="text-sm text-gray-300">
                 Area: <strong>{result}</strong> square units
               </p>
+              <ResultDetails formula={formula} steps={steps} />
             </div>
           )}
         </div>

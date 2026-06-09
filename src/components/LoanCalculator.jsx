@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import CurrencySelector from './CurrencySelector';
+import ResultDetails from './ResultDetails';
 import { formatCurrencyValue, getCurrencySymbol } from '../utils/currencyUtils';
 
 function LoanCalculator() {
@@ -8,6 +9,9 @@ function LoanCalculator() {
   const [years, setYears] = useState('');
   const [currency, setCurrency] = useState('USD');
   const [result, setResult] = useState(null);
+
+  const formula = 'M = P × r × (1 + r)^n / ((1 + r)^n - 1)';
+  const steps = 'Use the monthly rate r and number of payments n to compute the fixed monthly payment for an amortizing loan.';
 
   const calculate = () => {
     const p = parseFloat(principal);
@@ -92,6 +96,7 @@ function LoanCalculator() {
                 <p>Total Payment: <strong>{formatCurrencyValue(result.totalPayment, currency)}</strong></p>
                 <p>Total Interest: <strong>{formatCurrencyValue(result.totalInterest, currency)}</strong></p>
               </div>
+              <ResultDetails formula={formula} steps={steps} />
             </div>
           )}
         </div>

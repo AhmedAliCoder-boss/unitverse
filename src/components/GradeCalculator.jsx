@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps, react-hooks/set-state-in-effect */
 import { useState, useEffect } from 'react';
 import jsPDF from 'jspdf';
+import ResultDetails from './ResultDetails';
 
 function GradeCalculator() {
   const [assignments, setAssignments] = useState(() => {
@@ -8,6 +9,9 @@ function GradeCalculator() {
     return saved ? JSON.parse(saved) : [{ name: '', grade: '', weight: '' }];
   });
   const [result, setResult] = useState(null);
+
+  const formula = 'Weighted Grade = Σ(grade × weight / 100)';
+  const steps = 'Multiply each assignment grade by its weight percentage, sum the weighted values, and divide by 100 if weights are not already normalized.';
   const [showWhatIf, setShowWhatIf] = useState(false);
   const [targetGrade, setTargetGrade] = useState('');
   const [whatIfResult, setWhatIfResult] = useState(null);
@@ -471,6 +475,7 @@ function GradeCalculator() {
                     {result.letterGrade}
                   </div>
                 </div>
+                <ResultDetails formula={formula} steps={steps} />
 
                 {/* Grade Distribution Bar */}
                 <div className="mt-6">

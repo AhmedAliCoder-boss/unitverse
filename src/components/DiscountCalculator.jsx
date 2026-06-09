@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import CurrencySelector from './CurrencySelector';
+import ResultDetails from './ResultDetails';
 import { formatCurrencyValue, getCurrencySymbol } from '../utils/currencyUtils';
 
 function DiscountCalculator() {
@@ -7,6 +8,9 @@ function DiscountCalculator() {
   const [discount, setDiscount] = useState('');
   const [currency, setCurrency] = useState('USD');
   const [result, setResult] = useState(null);
+
+  const formula = 'Discount Amount = Original Price × Discount % / 100; Final Price = Original Price - Discount Amount';
+  const steps = 'Multiply the original price by the discount percentage, divide by 100, and subtract that value from the original price.';
 
   const calculate = () => {
     const p = parseFloat(price);
@@ -74,6 +78,7 @@ function DiscountCalculator() {
                 <p>Discount Amount: <strong>{formatCurrencyValue(result.discountAmount, currency)}</strong></p>
                 <p>Final Price: <strong>{formatCurrencyValue(result.finalPrice, currency)}</strong></p>
               </div>
+              <ResultDetails formula={formula} steps={steps} />
             </div>
           )}
         </div>

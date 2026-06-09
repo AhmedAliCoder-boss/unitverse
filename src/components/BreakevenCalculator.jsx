@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import CurrencySelector from './CurrencySelector';
+import ResultDetails from './ResultDetails';
 import { formatCurrencyValue, getCurrencySymbol } from '../utils/currencyUtils';
 
 function BreakevenCalculator() {
@@ -8,6 +9,9 @@ function BreakevenCalculator() {
   const [price, setPrice] = useState('');
   const [currency, setCurrency] = useState('USD');
   const [result, setResult] = useState(null);
+
+  const formula = 'Breakeven Units = Fixed Costs / (Price per Unit - Variable Cost per Unit)';
+  const steps = 'Subtract variable cost from price to calculate contribution margin, then divide fixed costs by that margin to find breakeven units.';
 
   const calculate = () => {
     const fc = parseFloat(fixedCosts);
@@ -89,6 +93,7 @@ function BreakevenCalculator() {
                 <p>Breakeven Units: <strong>{result.units}</strong></p>
                 <p>Breakeven Revenue: <strong>{formatCurrencyValue(result.revenue, currency)}</strong></p>
               </div>
+              <ResultDetails formula={formula} steps={steps} />
             </div>
           )}
         </div>

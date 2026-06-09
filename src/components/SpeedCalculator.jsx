@@ -1,9 +1,13 @@
 import { useState } from 'react';
+import ResultDetails from './ResultDetails';
 
 function SpeedCalculator() {
   const [distance, setDistance] = useState('');
   const [time, setTime] = useState('');
   const [result, setResult] = useState(null);
+
+  const formula = 'Speed = Distance / Time; Convert speed using unit conversion factors.';
+  const steps = 'Divide distance by time to get km/h, then multiply by constants to convert to mph, m/s, and knots.';
 
   const calculateSpeed = () => {
     const d = parseFloat(distance);
@@ -76,6 +80,7 @@ function SpeedCalculator() {
                 <p><strong>{result.ms}</strong> m/s</p>
                 <p><strong>{result.knots}</strong> knots</p>
               </div>
+              <ResultDetails formula={formula} steps={steps} />
             </div>
           )}
         </div>

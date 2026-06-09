@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import CurrencySelector from './CurrencySelector';
+import ResultDetails from './ResultDetails';
 import { formatCurrencyValue, getCurrencySymbol } from '../utils/currencyUtils';
 
 function CompoundInterestCalculator() {
@@ -9,6 +10,9 @@ function CompoundInterestCalculator() {
   const [compound, setCompound] = useState('annually');
   const [currency, setCurrency] = useState('USD');
   const [result, setResult] = useState(null);
+
+  const formula = 'Amount = P × (1 + r / n)^(n × t)';
+  const steps = 'Convert the annual rate to decimal, choose the compounding frequency n, then raise the factor to n × t and multiply by the principal.';
 
   const calculate = () => {
     const p = parseFloat(principal);
@@ -146,6 +150,7 @@ function CompoundInterestCalculator() {
                   <span className="font-semibold text-green-400">{formatCurrencyValue(result.interest, currency)}</span>
                 </div>
               </div>
+              <ResultDetails formula={formula} steps={steps} />
             </div>
           )}
         </div>
