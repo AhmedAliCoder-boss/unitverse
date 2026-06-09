@@ -12,7 +12,7 @@ export default defineConfig({
       injectRegister: 'auto',
       registerType: 'autoUpdate',
       manifestFilename: 'manifest.json',
-      includeAssets: ['unitverse logo.png', 'unitverse logo2.png'],
+      includeAssets: ['images/unitverse logo.png', 'images/unitverse logo2.png'],
       manifest: {
         name: 'UnitVerse - Free Online Calculators & Tools',
         short_name: 'UnitVerse',
@@ -26,13 +26,13 @@ export default defineConfig({
         categories: ['productivity', 'utilities', 'education'],
         icons: [
           {
-            src: '/unitverse logo.png',
+            src: '/images/unitverse logo.png',
             sizes: '192x192',
             type: 'image/png',
             purpose: 'any maskable'
           },
           {
-            src: '/unitverse logo.png',
+            src: '/images/unitverse logo.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any maskable'
@@ -40,7 +40,7 @@ export default defineConfig({
         ],
         screenshots: [
           {
-            src: '/unitverse logo2.png',
+            src: '/images/unitverse logo2.png',
             sizes: '1280x720',
             type: 'image/png',
             form_factor: 'wide'
